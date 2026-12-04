@@ -4,7 +4,7 @@
  * Switch catalog dependencies for every workspace package.
  * Usage: node scripts/switch-catalog.ts [default|service-default|service-next|wdio-next|next|minimum] [--wdio-only]
  *
- * --wdio-only switches webdriverio and @wdio/* that the target catalog defines,
+ * --wdio-only switches webdriverio, expect-webdriverio, and @wdio/* that the target catalog defines,
  * and leaves every other dependency (including services the target catalog omits)
  * on whatever catalog it already uses. The v9 and v10 legs therefore run the same
  * service builds.
@@ -161,10 +161,11 @@ function main(): void {
     `Switching ${wdioOnly ? 'WebdriverIO packages listed in the target catalog' : 'all packages'} to '${catalogName}'...\n`,
   );
 
-  for (const packagePath of expandPackageGlobs(packages)) {
+  for (const packagePath of ['.', ...expandPackageGlobs(packages)]) {
+    const displayPath = packagePath === '.' ? 'root' : packagePath;
     const packageJsonPath = path.join(rootDir, packagePath, 'package.json');
     if (!fs.existsSync(packageJsonPath)) {
-      console.warn(`Warning: No package.json found in ${packagePath}`);
+      console.warn(`Warning: No package.json found in ${displayPath}`);
       continue;
     }
     const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8')) as {
@@ -173,9 +174,9 @@ function main(): void {
     };
     if (switchDependencies(packageJson, catalogName, catalogs, wdioOnly)) {
       fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
-      console.log(`✓ Updated ${packagePath} to use catalog:${catalogName}`);
+      console.log(`✓ Updated ${displayPath} to use catalog:${catalogName}`);
     } else {
-      console.log(`- No changes needed for ${packagePath}`);
+      console.log(`- No changes needed for ${displayPath}`);
     }
   }
 
