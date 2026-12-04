@@ -1,5 +1,4 @@
-import { browser } from '@wdio/electron-service';
-import { expect, multiRemoteBrowser } from '@wdio/globals';
+import { browser, expect, multiRemoteBrowser } from '@wdio/globals';
 import type * as Electron from 'electron';
 
 // Helper function to get the expected app name from globalThis
