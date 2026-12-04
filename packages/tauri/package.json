@@ -48,7 +48,7 @@
     "@tauri-apps/api": "catalog:default",
     "@tauri-apps/plugin-deep-link": "catalog:default",
     "@tauri-apps/plugin-log": "catalog:default",
-    "@wdio/tauri-plugin": "catalog:default"
+    "@wdio/tauri-plugin": "catalog:service-next"
   },
   "devDependencies": {
     "@crabnebula/tauri-driver": "catalog:default",
@@ -62,10 +62,10 @@
     "@wdio/globals": "catalog:default",
     "@wdio/local-runner": "catalog:default",
     "@wdio/mocha-framework": "catalog:default",
-    "@wdio/native-types": "catalog:default",
-    "@wdio/native-utils": "catalog:default",
+    "@wdio/native-types": "catalog:service-next",
+    "@wdio/native-utils": "catalog:service-next",
     "@wdio/spec-reporter": "catalog:default",
-    "@wdio/tauri-service": "catalog:default",
+    "@wdio/tauri-service": "catalog:service-next",
     "@wdio/types": "catalog:default",
     "@wdio/visual-service": "catalog:default",
     "tsx": "^4.23.15",
