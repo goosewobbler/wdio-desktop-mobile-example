@@ -27,6 +27,7 @@ catalogs:
     "@wdio/native-utils": next
     "@wdio/appium-service": ^10.2.0
     appium: ^3.5.0
+    expect-webdriverio: latest
     wdio-video-reporter: 6.2.0
     "@tauri-apps/api": 2.12.4
     "@tauri-apps/cli": 2.12.4
@@ -56,6 +57,7 @@ catalogs:
     "@wdio/native-types": next
     "@wdio/native-utils": next
     "@wdio/appium-service": next
+    expect-webdriverio: next
   # Services on `latest`
   service-latest:
     "@wdio/electron-service": latest
@@ -92,6 +94,7 @@ catalogs:
     "@wdio/display-server": next
     "@wdio/visual-service": next
     "@wdio/appium-service": next
+    expect-webdriverio: next
   # v9 floor for WebdriverIO
   minimum:
     webdriverio: ^9.33.0
@@ -105,3 +108,4 @@ catalogs:
     "@wdio/xvfb": ^9.33.0 # replaced by @wdio/display-server in v10
     "@wdio/visual-service": ^10.0.0
     "@wdio/appium-service": ^9.33.0
+    expect-webdriverio: ^8.1.0
