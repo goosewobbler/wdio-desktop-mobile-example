@@ -329,19 +329,12 @@ describe('Electron Mocking', () => {
       describe('mockImplementation', () => {
         it('should use the specified implementation for an existing mock', async () => {
           const mockGetName = await browser.electron.mock('app', 'getName');
-          let callsCount = 0;
-          await mockGetName.mockImplementation(() => {
-            // callsCount is not accessible in the electron context so we need to guard it
-            if (typeof callsCount !== 'undefined') {
-              callsCount++;
-            }
-
-            return 'mocked value';
-          });
+          await mockGetName.mockImplementation(() => 'mocked value');
           const result = await browser.electron.execute(async (electron) => await electron.app.getName());
 
-          expect(callsCount).toBe(1);
           expect(result).toBe('mocked value');
+          expect(mockGetName).toHaveBeenCalledTimes(1);
+          expect(mockGetName).toHaveReturnedWith('mocked value');
         });
       });
 

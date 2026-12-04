@@ -60,8 +60,9 @@ export function buildElectrobunCapability(): ElectrobunCapability {
   const options: ElectrobunServiceOptions = {
     appBinaryPath,
     appArgs: ['foo', 'bar=baz'],
-    captureBackendLogs: true,
-    backendLogLevel: 'info',
+    // Capture the Bun backend on macOS/Windows and the webview console on Linux.
+    captureBackendLogs: process.platform !== 'linux',
+    captureFrontendLogs: process.platform === 'linux',
   };
   return {
     browserName: 'electrobun',
