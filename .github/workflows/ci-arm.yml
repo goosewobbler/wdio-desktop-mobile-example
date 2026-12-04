@@ -6,6 +6,10 @@ name: CI (ARM)
 on:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   v10:
     name: v10
