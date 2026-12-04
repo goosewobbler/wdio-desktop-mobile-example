@@ -128,24 +128,5 @@
     "packages/*/test/**/*.{js,ts}": ["eslint --fix --cache"],
     "**/*.json": ["biome format --write"]
   },
-  "packageManager": "pnpm@10.3.0+sha512.ee592eda8815a8a293c206bb0917c4bb0ff274c50def7cbc17be05ec641fc2d1b02490ce660061356bd0d126a4d7eb2ec8830e6959fb8a447571c631d5a2442d",
-  "pnpm": {
-    "overrides": {
-      "@wdio/session>@wdio/electron-service": "next"
-    },
-    "onlyBuiltDependencies": [
-      "appium",
-      "@ffmpeg-installer/darwin-arm64",
-      "@ffmpeg-installer/darwin-x64",
-      "@ffmpeg-installer/linux-arm",
-      "@ffmpeg-installer/linux-arm64",
-      "@ffmpeg-installer/linux-ia32",
-      "@ffmpeg-installer/linux-x64",
-      "@ffmpeg-installer/win32-ia32",
-      "@ffmpeg-installer/win32-x64",
-      "electron",
-      "electron-winstaller",
-      "esbuild"
-    ]
-  }
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

@@ -1,6 +1,36 @@
 packages:
   - "packages/*"
 
+allowBuilds:
+  appium: true
+  "@ffmpeg-installer/darwin-arm64": true
+  "@ffmpeg-installer/darwin-x64": true
+  "@ffmpeg-installer/linux-arm": true
+  "@ffmpeg-installer/linux-arm64": true
+  "@ffmpeg-installer/linux-ia32": true
+  "@ffmpeg-installer/linux-x64": true
+  "@ffmpeg-installer/win32-ia32": true
+  "@ffmpeg-installer/win32-x64": true
+  edgedriver: false
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  geckodriver: false
+
+overrides:
+  "@wdio/session>@wdio/electron-service": next
+
+# Service prereleases are intentional. The exact transitive versions below are
+# already locked but were published inside pnpm 12's default 24-hour cooldown.
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - "@wdio/*"
+  - caniuse-lite@1.0.30001830
+  - electron-to-chromium@1.5.500 || 1.5.501
+  - flatted@3.6.0
+  - undici-types@8.14.1
+  - undici@6.29.2 || 7.30.5
+
 catalogs:
   # WDIO 10 with compatible desktop/mobile service prereleases.
   # Switch the services back to `latest` once the v10 supporting releases are available.
