@@ -94,6 +94,38 @@ pnpm build
 pnpm test
 ```
 
+### Testing prereleases
+
+Use the service-only catalog to test the latest desktop/mobile service prereleases
+while keeping WebdriverIO and the application runtimes on their default versions:
+
+```bash
+pnpm catalog:default
+pnpm catalog:service-next
+```
+
+Use `pnpm catalog:next` instead to test the service and WebdriverIO prereleases
+together. The channels can also be selected independently:
+
+```bash
+# Next WebdriverIO + the default service channel
+pnpm catalog:default
+pnpm catalog:service-default
+pnpm catalog:wdio-next
+```
+
+The default service channel currently uses `next`. Once every service has a real
+stable release, point both `default` and `service-default` at `latest` to make this
+the next-WDIO/stable-services lane.
+
+`pnpm catalog:minimum` moves only WebdriverIO to the v9 floor while retaining the
+selected service builds.
+
+For a verification PR, commit the resulting package manifest catalog references
+and `pnpm-lock.yaml`. The normal PR workflow runs those exact versions on the full
+v10 and v9 matrix; do not use `catalog:next` when the WebdriverIO alpha builds are
+outside the scope of the release being tested.
+
 ## Package Structure
 
 ```
