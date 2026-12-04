@@ -104,6 +104,7 @@
     "ci:logs:tauri-browser": "turbo run ci:logs --filter=@wdio-desktop-mobile-example/tauri-browser",
     "ci:logs:dioxus-browser": "turbo run ci:logs --filter=@wdio-desktop-mobile-example/dioxus-browser",
     "clean": "turbo run clean && rm -rf node_modules pnpm-lock.yaml",
+    "update:tauri": "tsx ./scripts/update-tauri-version.ts",
     "prepare": "husky"
   },
   "devDependencies": {
