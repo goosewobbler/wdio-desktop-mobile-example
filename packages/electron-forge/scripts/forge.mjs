@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 process.env.PNPM_CONFIG_NODE_LINKER = 'hoisted';
 
 // Keep Commander's executable path pointed at Forge so its subcommands resolve.
-const cliPath = fileURLToPath(import.meta.resolve('@electron-forge/cli/dist/electron-forge.js'));
-process.argv[1] = cliPath;
-await import(cliPath);
+// Import the URL because Windows ESM cannot import a converted drive-letter path.
+const cliUrl = import.meta.resolve('@electron-forge/cli/dist/electron-forge.js');
+process.argv[1] = fileURLToPath(cliUrl);
+await import(cliUrl);
