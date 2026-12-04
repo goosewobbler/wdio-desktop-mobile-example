@@ -102,7 +102,7 @@ function expandPackageGlobs(patterns: string[]): string[] {
   return [...expanded].sort();
 }
 
-const isWdioPackage = (dep: string) => dep === 'webdriverio' || dep.startsWith('@wdio/');
+const isWdioPackage = (dep: string) => dep.startsWith('@wdio/') || dep.endsWith('webdriverio');
 
 function switchDependencies(
   packageJson: { dependencies?: Record<string, string>; devDependencies?: Record<string, string> },
