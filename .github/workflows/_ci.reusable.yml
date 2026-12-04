@@ -7,15 +7,15 @@ on:
   workflow_call:
     inputs:
       catalog:
-        description: 'pnpm catalog overlay (default | service-default | service-next | wdio-next | next)'
+        description: "pnpm catalog overlay (default | service-default | service-next | wdio-next | next)"
         type: string
         default: default
       wdio-major:
-        description: 'WebdriverIO major to run (v10 | v9)'
+        description: "WebdriverIO major to run (v10 | v9)"
         type: string
         default: v10
       runner-set:
-        description: 'x64 keeps ubuntu-latest and windows-latest. arm64 maps those to ubuntu-26.04-arm and windows-11-arm and skips macOS, mobile, and CrabNebula.'
+        description: "x64 keeps ubuntu-latest and windows-latest. arm64 maps those to ubuntu-26.04-arm and windows-11-arm and skips macOS, mobile, and CrabNebula."
         type: string
         default: x64
 
@@ -32,9 +32,9 @@ jobs:
         # Job-level if cannot read matrix, so the skip has to be the os list itself.
         # v9 Chromedriver 138 has no linux-arm64 build, so that leg is Windows only.
         os: ${{ inputs.runner-set == 'arm64' && inputs.wdio-major == 'v9' && fromJSON('["windows-latest"]') || inputs.runner-set == 'arm64' && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
-        node-version: ["24"]
-        package: [builder, forge, script]
-        test-type: [standard, multiremote, deeplink, standalone, window, visual, video]
+        node-version: [ "24" ]
+        package: [ builder, forge, script ]
+        test-type: [ standard, multiremote, deeplink, standalone, window, visual, video ]
         # script has no testapp:// handler. Windows ARM has no @ffmpeg-installer/win32-arm64,
         # so wdio-video-reporter cannot load there.
         exclude: ${{ inputs.runner-set == 'arm64' && fromJSON('[{"package":"script","test-type":"deeplink"},{"os":"windows-latest","test-type":"video"}]') || fromJSON('[{"package":"script","test-type":"deeplink"}]') }}
@@ -120,10 +120,10 @@ jobs:
     strategy:
       matrix:
         os: ${{ inputs.runner-set == 'arm64' && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
-        node-version: ["24"]
+        node-version: [ "24" ]
         # visual is omitted: the embedded driver refuses screenshots.
         # https://github.com/webdriverio/desktop-mobile/issues/741
-        test-type: [standard, multiremote, deeplink, standalone, window, video]
+        test-type: [ standard, multiremote, deeplink, standalone, window, video ]
         # @ffmpeg-installer/ffmpeg has no win32-arm64 build, so the video reporter cannot load.
         exclude: ${{ inputs.runner-set == 'arm64' && fromJSON('[{"os":"windows-latest","test-type":"video"}]') || fromJSON('[]') }}
       fail-fast: false
@@ -190,13 +190,13 @@ jobs:
       - name: Run Dioxus tests (Linux)
         if: ${{ runner.os == 'Linux' }}
         env:
-          NO_AT_BRIDGE: '1'
-          RUST_BACKTRACE: '1'
+          NO_AT_BRIDGE: "1"
+          RUST_BACKTRACE: "1"
         run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x16" pnpm run test:dioxus:${{ matrix.test-type }}
       - name: Run Dioxus tests
         if: ${{ runner.os != 'Linux' }}
         env:
-          RUST_BACKTRACE: '1'
+          RUST_BACKTRACE: "1"
         run: pnpm run test:dioxus:${{ matrix.test-type }}
       - name: 🐛 Show Test Logs on Failure
         shell: bash
@@ -212,8 +212,8 @@ jobs:
     strategy:
       matrix:
         os: ${{ inputs.runner-set == 'arm64' && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
-        node-version: ["24"]
-        test-type: [standard, multiremote, deeplink, standalone, window, visual, video]
+        node-version: [ "24" ]
+        test-type: [ standard, multiremote, deeplink, standalone, window, visual, video ]
         # @ffmpeg-installer/ffmpeg has no win32-arm64 build, so the video reporter cannot load.
         exclude: ${{ inputs.runner-set == 'arm64' && fromJSON('[{"os":"windows-latest","test-type":"video"}]') || fromJSON('[]') }}
       fail-fast: false
@@ -277,13 +277,13 @@ jobs:
       - name: Run Tauri embedded tests (Linux)
         if: ${{ runner.os == 'Linux' }}
         env:
-          NO_AT_BRIDGE: '1'
-          RUST_BACKTRACE: '1'
+          NO_AT_BRIDGE: "1"
+          RUST_BACKTRACE: "1"
         run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x16" pnpm run test:tauri:embedded:${{ matrix.test-type }}
       - name: Run Tauri embedded tests
         if: ${{ runner.os != 'Linux' }}
         env:
-          RUST_BACKTRACE: '1'
+          RUST_BACKTRACE: "1"
         run: pnpm run test:tauri:embedded:${{ matrix.test-type }}
       - name: 🐛 Show Test Logs on Failure
         shell: bash
@@ -300,8 +300,8 @@ jobs:
       matrix:
         # @crabnebula/tauri-driver 2.0.9 publishes no linux-arm64 binary.
         os: ${{ inputs.runner-set == 'arm64' && fromJSON('["windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest"]') }}
-        node-version: ["24"]
-        test-type: [standard, multiremote, deeplink, standalone, window, visual, video]
+        node-version: [ "24" ]
+        test-type: [ standard, multiremote, deeplink, standalone, window, visual, video ]
         # Linux visual hangs in the patched execute wrapper. Windows ARM cannot load the video reporter.
         exclude: ${{ inputs.runner-set == 'arm64' && fromJSON('[{"os":"ubuntu-latest","test-type":"visual"},{"os":"windows-latest","test-type":"video"}]') || fromJSON('[{"os":"ubuntu-latest","test-type":"visual"}]') }}
       fail-fast: false
@@ -368,8 +368,8 @@ jobs:
       - name: Run Tauri external tests (Linux)
         if: ${{ runner.os == 'Linux' }}
         env:
-          NO_AT_BRIDGE: '1'
-          RUST_BACKTRACE: '1'
+          NO_AT_BRIDGE: "1"
+          RUST_BACKTRACE: "1"
         run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x16" pnpm run test:tauri:external:${{ matrix.test-type }}
       - name: Run Tauri external tests
         id: test
@@ -379,7 +379,7 @@ jobs:
         # required.
         continue-on-error: true
         env:
-          RUST_BACKTRACE: '1'
+          RUST_BACKTRACE: "1"
         run: pnpm run test:tauri:external:${{ matrix.test-type }}
       - name: 🐛 Show Test Logs on Failure
         shell: bash
@@ -433,9 +433,9 @@ jobs:
       HAS_CN_API_KEY: ${{ secrets.CN_API_KEY != '' }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        node-version: ["24"]
-        test-type: [standard, multiremote, deeplink, standalone, window, visual, video]
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        node-version: [ "24" ]
+        test-type: [ standard, multiremote, deeplink, standalone, window, visual, video ]
         exclude:
           # CrabNebula's macOS driver captures via OS-level Screen Recording
           # (AVFoundation / ScreenCaptureKit). GitHub-hosted macOS runners
@@ -512,8 +512,8 @@ jobs:
         if: ${{ runner.os == 'Linux' }}
         env:
           CN_API_KEY: ${{ secrets.CN_API_KEY }}
-          NO_AT_BRIDGE: '1'
-          RUST_BACKTRACE: '1'
+          NO_AT_BRIDGE: "1"
+          RUST_BACKTRACE: "1"
         run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x16" pnpm run test:tauri:crabnebula:${{ matrix.test-type }}
       - name: Run Tauri CrabNebula tests
         # macOS CrabNebula requires CN_API_KEY. Dependabot PRs can't access repo
@@ -528,7 +528,7 @@ jobs:
         continue-on-error: true
         env:
           CN_API_KEY: ${{ secrets.CN_API_KEY }}
-          RUST_BACKTRACE: '1'
+          RUST_BACKTRACE: "1"
         run: pnpm run test:tauri:crabnebula:${{ matrix.test-type }}
       - name: 🐛 Show Test Logs on Failure
         shell: bash
@@ -590,9 +590,9 @@ jobs:
     runs-on: ${{ inputs.runner-set == 'arm64' && (matrix.os == 'ubuntu-latest' && 'ubuntu-26.04-arm' || matrix.os == 'windows-latest' && 'windows-11-arm' || matrix.os) || matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest]
-        node-version: ["24"]
-        architecture: [paper, fabric]
+        os: [ ubuntu-latest ]
+        node-version: [ "24" ]
+        architecture: [ paper, fabric ]
       fail-fast: false
     env:
       # Scaffolded RN project (native android/ + JS). The package's .gitignore ignores it; the WDIO
@@ -626,8 +626,8 @@ jobs:
       - name: ☕ Setup JDK 17
         uses: actions/setup-java@v5
         with:
-          distribution: 'zulu'
-          java-version: '17'
+          distribution: "zulu"
+          java-version: "17"
       - name: Cache pnpm modules
         uses: actions/cache@v6
         env:
@@ -735,14 +735,14 @@ jobs:
         # Pinned to macos-15 (Xcode 16 + iOS 18 simulators) rather than macos-latest: on the
         # bleeding-edge macos-26 / iOS 26 image, appium-xcuitest hits the #359 "unknown to
         # FrontBoard" app-launch flake consistently. iOS 18 is well-supported by appium-xcuitest 11.x.
-        os: [macos-15]
-        node-version: ["24"]
-        architecture: [paper, fabric]
+        os: [ macos-15 ]
+        node-version: [ "24" ]
+        architecture: [ paper, fabric ]
       fail-fast: false
     env:
       RN_BUILD_DIR: ${{ github.workspace }}/packages/react-native/.rn-build
       RN_PLATFORM: ios
-      RN_IOS_DEVICE: 'iPhone 16'
+      RN_IOS_DEVICE: "iPhone 16"
     steps:
       - name: Fix git checkout line endings
         run: git config --global core.autocrlf input
@@ -886,8 +886,8 @@ jobs:
     timeout-minutes: 60
     strategy:
       matrix:
-        os: [ubuntu-latest]
-        node-version: ["24"]
+        os: [ ubuntu-latest ]
+        node-version: [ "24" ]
       fail-fast: false
     env:
       # Scaffolded Flutter project (native android/ + Dart). The package's .gitignore ignores it; the
@@ -922,13 +922,13 @@ jobs:
       - name: ☕ Setup JDK 17
         uses: actions/setup-java@v5
         with:
-          distribution: 'zulu'
-          java-version: '17'
+          distribution: "zulu"
+          java-version: "17"
       # Third-party action → pinned to a full commit SHA (matches the android-emulator-runner pin).
       - name: 🐦 Setup Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
-          flutter-version: '3.35.6'
+          flutter-version: "3.35.6"
           channel: stable
           cache: true
       - name: Cache pnpm modules
@@ -1021,13 +1021,13 @@ jobs:
       matrix:
         # Pinned to macos-15 (Xcode 16 / iOS 18), not macos-latest: on the bleeding-edge iOS 26
         # image appium-xcuitest hits the "unknown to FrontBoard" launch flake (same as the RN job).
-        os: [macos-15]
-        node-version: ["24"]
+        os: [ macos-15 ]
+        node-version: [ "24" ]
       fail-fast: false
     env:
       FLUTTER_BUILD_DIR: ${{ github.workspace }}/packages/flutter/.flutter-build
       FLUTTER_PLATFORM: ios
-      FLUTTER_IOS_DEVICE: 'iPhone 16'
+      FLUTTER_IOS_DEVICE: "iPhone 16"
     steps:
       - name: Fix git checkout line endings
         run: git config --global core.autocrlf input
@@ -1040,7 +1040,7 @@ jobs:
       - name: 🐦 Setup Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
-          flutter-version: '3.35.6'
+          flutter-version: "3.35.6"
           channel: stable
           cache: true
       - name: Cache pnpm modules
@@ -1144,8 +1144,8 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ inputs.runner-set == 'arm64' && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
-        node-version: ["24"]
-        test-type: [standard, window, multiremote]
+        node-version: [ "24" ]
+        test-type: [ standard, window, multiremote ]
         exclude:
           # macOS CEF can't isolate instances, so only standard runs there.
           - { os: macos-latest, test-type: window }
@@ -1276,8 +1276,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [electron, tauri, dioxus]
-        node-version: ["24"]
+        framework: [ electron, tauri, dioxus ]
+        node-version: [ "24" ]
     steps:
       - uses: actions/checkout@v7
       # Chrome for Testing exits immediately on the Ubuntu ARM image. The x64 image
@@ -1380,7 +1380,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["24"]
+        node-version: [ "24" ]
     steps:
       - uses: actions/checkout@v7
       - name: Setup Node.js

@@ -1,6 +1,6 @@
 # Fixture + Spec Reference (desktop family)
 
-Detail behind [SKILL.md](SKILL.md) Phases 2–4 for the **desktop family** (CDP/Electron, Wry/Tauri, Wry/Dioxus). Treat the existing `packages/tauri/` and `packages/electron-builder/` as the live source of truth; this doc is the *abstraction* across them so a new package lands shaped the same way.
+Detail behind [SKILL.md](SKILL.md) Phases 2–4 for the **desktop family** (CDP/Electron, Wry/Tauri, Wry/Dioxus). Treat the existing `packages/tauri/` and `packages/electron-builder/` as the live source of truth; this doc is the _abstraction_ across them so a new package lands shaped the same way.
 
 > **Mobile services** (Appium-driven — React Native, Flutter, Capacitor) follow a different fixture + spec shape: a native app scaffolded at build time (no committed project), Appium-shaped capabilities, contexts instead of windows. See **[mobile.md](mobile.md)** instead. Everything below assumes a desktop service that spawns its own app + driver.
 
@@ -22,14 +22,14 @@ Every fixture uses the same visual template so a screenshot of one is largely in
 
 The spec suite depends on these — name them exactly:
 
-| Selector | Purpose |
-|---|---|
-| `#app-title` | App heading; presence assertion in `api.spec.ts` |
-| `#counter` | Counter value display; `application.spec.ts` reads + asserts |
+| Selector            | Purpose                                                          |
+| ------------------- | ---------------------------------------------------------------- |
+| `#app-title`        | App heading; presence assertion in `api.spec.ts`                 |
+| `#counter`          | Counter value display; `application.spec.ts` reads + asserts     |
 | `#increment-button` | Bumps counter +1; `application.spec.ts`, `multiremote/*.spec.ts` |
-| `#decrement-button` | Bumps counter −1 |
-| `#reset-button` | Resets counter to 0 |
-| `#status` | Status text panel; `application.spec.ts` reads after actions |
+| `#decrement-button` | Bumps counter −1                                                 |
+| `#reset-button`     | Resets counter to 0                                              |
+| `#status`           | Status text panel; `application.spec.ts` reads after actions     |
 
 CDP fixtures additionally include the Electron extras buttons (window resize, show dialog) **alongside** the counter, not in place of it. Other framework-specific buttons follow the same additive rule.
 
@@ -108,16 +108,16 @@ Mirror Tauri's spec set exactly. Adapt the bodies to call `browser.<framework>.*
 
 ### `test/*.spec.ts` (per-(provider, test-type) standard run picks these up)
 
-| Spec | What it covers | Required upstream API |
-|---|---|---|
-| `api.spec.ts` | `browser.<framework>.execute` returns from a simple call into the app's API | `execute` |
-| `application.spec.ts` | App launches, title visible, counter increments via clicks, status updates | UI |
-| `mocking.spec.ts` | Mock a backend command; assertions on call args, return values, reset/restore | `mock` + spy lifecycle |
-| `execute-advanced.spec.ts` | Nested execute calls, error propagation, concurrent invocations | `execute` |
-| `execute-data-types.spec.ts` | Serialization round-trip: primitives, arrays, objects, dates, undefined/null | `execute` |
-| `logging.spec.ts` | Backend + frontend log capture via the service's log forwarder | `captureBackendLogs` / `captureFrontendLogs` (or equivalent) |
-| `window.spec.ts` | Splash→main multi-window transition, `switchWindow` / `listWindows` | `switchWindow`/`listWindows` |
-| `deeplink.spec.ts` | `triggerDeeplink` opens app with `testapp://...` URL | `triggerDeeplink` + fixture protocol handler |
+| Spec                         | What it covers                                                                | Required upstream API                                        |
+| ---------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `api.spec.ts`                | `browser.<framework>.execute` returns from a simple call into the app's API   | `execute`                                                    |
+| `application.spec.ts`        | App launches, title visible, counter increments via clicks, status updates    | UI                                                           |
+| `mocking.spec.ts`            | Mock a backend command; assertions on call args, return values, reset/restore | `mock` + spy lifecycle                                       |
+| `execute-advanced.spec.ts`   | Nested execute calls, error propagation, concurrent invocations               | `execute`                                                    |
+| `execute-data-types.spec.ts` | Serialization round-trip: primitives, arrays, objects, dates, undefined/null  | `execute`                                                    |
+| `logging.spec.ts`            | Backend + frontend log capture via the service's log forwarder                | `captureBackendLogs` / `captureFrontendLogs` (or equivalent) |
+| `window.spec.ts`             | Splash→main multi-window transition, `switchWindow` / `listWindows`           | `switchWindow`/`listWindows`                                 |
+| `deeplink.spec.ts`           | `triggerDeeplink` opens app with `testapp://...` URL                          | `triggerDeeplink` + fixture protocol handler                 |
 
 **Provider-specific specs.** Tauri has `logging.embedded.spec.ts` and `logging.tauri-driver.spec.ts` for behaviour unique to one provider. Each per-provider config excludes the specs that don't apply via its `exclude:` list. Pattern: ship the spec, exclude it from every config except the one provider it covers.
 
@@ -172,7 +172,7 @@ Log-reading helpers shared by spec files: `currentLogDir(scenario?)`, `readWdioL
 
 Every `wdio.[<provider>.]<test-type>.conf.ts` sets:
 
-- `specs: ['./test/**/*.spec.ts']` for the *standard* config; otherwise the narrowest glob that matches the test-type (`./test/multiremote/**/*.spec.ts`, `./test/visual/**/*.spec.ts`, etc.).
+- `specs: ['./test/**/*.spec.ts']` for the _standard_ config; otherwise the narrowest glob that matches the test-type (`./test/multiremote/**/*.spec.ts`, `./test/visual/**/*.spec.ts`, etc.).
 - `exclude:` listing every other test-type's folder, plus any provider-specific specs that don't apply, plus `window.spec.ts` and `deeplink.spec.ts` (covered by their own dedicated configs even in the standard run — they need different fixture setup).
 
 The Tauri `wdio.embedded.conf.ts` is the canonical reference for the exclude shape.

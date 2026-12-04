@@ -5,7 +5,7 @@ name: CI (next)
 # prerelease publishes. v10 and v9 start together and share those service builds.
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 jobs:

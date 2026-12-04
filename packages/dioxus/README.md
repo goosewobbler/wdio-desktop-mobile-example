@@ -4,26 +4,28 @@ Manual-verification test package for [`@wdio/dioxus-service`](https://github.com
 
 ## What's in this package
 
-| Path | Description |
-|------|-------------|
+| Path                         | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
 | `Cargo.toml` / `src/main.rs` | Single-crate Dioxus desktop app (counter UI + WDIO commands) |
-| `wdio.base.conf.ts` | Shared capability builder, service factory, log-dir helpers |
-| `wdio.conf.ts` | Standard test run |
-| `wdio.multiremote.conf.ts` | Two simultaneous browser instances |
-| `wdio.window.conf.ts` | Window management tests |
-| `wdio.visual.conf.ts` | Visual regression (screenshot comparison) |
-| `wdio.video.conf.ts` | Video recording |
-| `test/` | Full spec suite |
-| `scripts/run-standalone.mjs` | Sequential standalone spec runner |
+| `wdio.base.conf.ts`          | Shared capability builder, service factory, log-dir helpers  |
+| `wdio.conf.ts`               | Standard test run                                            |
+| `wdio.multiremote.conf.ts`   | Two simultaneous browser instances                           |
+| `wdio.window.conf.ts`        | Window management tests                                      |
+| `wdio.visual.conf.ts`        | Visual regression (screenshot comparison)                    |
+| `wdio.video.conf.ts`         | Video recording                                              |
+| `test/`                      | Full spec suite                                              |
+| `scripts/run-standalone.mjs` | Sequential standalone spec runner                            |
 
 ## Prerequisites
 
 ### All platforms
+
 - **Node.js** 22.12+
 - **pnpm** 10.x
 - **Rust** (latest stable) — [Install Rust](https://www.rust-lang.org/tools/install)
 
 ### Linux
+
 ```bash
 sudo apt-get update
 sudo apt-get install -y \
@@ -34,11 +36,13 @@ sudo apt-get install -y \
 ```
 
 ### macOS
+
 ```bash
 xcode-select --install
 ```
 
 ### Windows
+
 - Microsoft Visual Studio C++ Build Tools
 - WebView2 runtime (pre-installed on Windows 10/11)
 
@@ -53,6 +57,7 @@ The binary lands at `target/debug/wdio-dioxus-e2e-app` (or `.exe` on Windows).
 ## Running tests
 
 Install dependencies from the repo root first:
+
 ```bash
 pnpm install
 ```
@@ -60,6 +65,7 @@ pnpm install
 Then from the repo root or this package directory:
 
 ### Standard
+
 ```bash
 pnpm test:dioxus               # from repo root
 # or
@@ -67,16 +73,19 @@ pnpm test                      # from packages/dioxus/
 ```
 
 ### Multiremote (two instances)
+
 ```bash
 pnpm test:dioxus:multiremote
 ```
 
 ### Standalone (no WDIO runner)
+
 ```bash
 pnpm test:dioxus:standalone
 ```
 
 ### Window management
+
 ```bash
 pnpm test:dioxus:window
 ```
@@ -84,6 +93,7 @@ pnpm test:dioxus:window
 > **Note:** The fixture is a single-window app (no splash screen). Tests that assert on a splash window log `[SKIP]` and return early — they do not fail.
 
 ### Visual regression
+
 ```bash
 pnpm test:dioxus:visual
 ```
@@ -91,6 +101,7 @@ pnpm test:dioxus:visual
 Baselines are stored in `__visual__/<platform>/<arch>/baseline/`. Run once to generate them, then again to compare.
 
 ### Video recording
+
 ```bash
 pnpm test:dioxus:video
 ```
@@ -109,10 +120,10 @@ CI handles this automatically.
 
 ## Known platform gaps
 
-| Gap | Detail |
-|-----|--------|
-| No deeplink test type | The fixture does not register a `testapp://` protocol handler — `wdio.deeplink.conf.ts` and `test:deeplink` are intentionally absent. |
-| Window splash tests soft-skip | The fixture has a single window (no splash). Splash-specific assertions guard with an early `return` rather than throwing. |
+| Gap                           | Detail                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| No deeplink test type         | The fixture does not register a `testapp://` protocol handler — `wdio.deeplink.conf.ts` and `test:deeplink` are intentionally absent. |
+| Window splash tests soft-skip | The fixture has a single window (no splash). Splash-specific assertions guard with an early `return` rather than throwing.            |
 
 ## Upstream service
 

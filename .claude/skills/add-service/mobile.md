@@ -6,19 +6,19 @@ For desktop services that spawn their own app + driver, see [fixture-and-specs.m
 
 ## How mobile differs from desktop (the whole reason this doc exists)
 
-| Concern | Desktop | Mobile |
-|---|---|---|
-| Who launches the app | the service (spawns a binary/driver it owns) | **Appium** (the service only mutates caps + attaches a JS-realm bridge) |
-| Composition | `services: [<framework>Service(provider)]` | `services: [['appium', {…}], '<framework>']` — `@wdio/appium-service` is a **package devDep**, not a service dep |
-| Run dimension | provider (`embedded`/`external`/…) | **platform** (`android`/`ios`), via an env var — no provider fan-out |
-| Capability | `<framework>:options` + a binary path | `platformName` + `appium:automationName` + `appium:app` + `wdio:<framework>ServiceOptions` |
-| `build` | compiles a binary (cargo / electron-vite) | builds a **native app** (APK / `.app`) from a **scaffolded** project |
-| Committed app source | full fixture (HTML/rsx/Rust) | **JS only** (`app/App.tsx` + config); native project scaffolded at build time |
-| "Windows" | `switchWindow`/`listWindows` | **contexts** — `switchContext`/`listContexts` (`NATIVE_APP` ↔ `WEBVIEW_*`) |
-| Deeplink | OS-protocol spawn (`xdg-open`/`open`/`rundll32`) | Appium **`mobile: deepLink`** |
-| Logs | one channel (driver) | **two** — native device logs (logcat/syslog) + JS console over the realm bridge |
-| CI | per provider, one OS matrix | **per platform** — Android (emulator) and iOS (simulator) are structurally different jobs |
-| Build for execute/mock | any build | **debug/Metro build only** (the Hermes inspector / VM Service is debug-only) |
+| Concern                | Desktop                                          | Mobile                                                                                                           |
+| ---------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Who launches the app   | the service (spawns a binary/driver it owns)     | **Appium** (the service only mutates caps + attaches a JS-realm bridge)                                          |
+| Composition            | `services: [<framework>Service(provider)]`       | `services: [['appium', {…}], '<framework>']` — `@wdio/appium-service` is a **package devDep**, not a service dep |
+| Run dimension          | provider (`embedded`/`external`/…)               | **platform** (`android`/`ios`), via an env var — no provider fan-out                                             |
+| Capability             | `<framework>:options` + a binary path            | `platformName` + `appium:automationName` + `appium:app` + `wdio:<framework>ServiceOptions`                       |
+| `build`                | compiles a binary (cargo / electron-vite)        | builds a **native app** (APK / `.app`) from a **scaffolded** project                                             |
+| Committed app source   | full fixture (HTML/rsx/Rust)                     | **JS only** (`app/App.tsx` + config); native project scaffolded at build time                                    |
+| "Windows"              | `switchWindow`/`listWindows`                     | **contexts** — `switchContext`/`listContexts` (`NATIVE_APP` ↔ `WEBVIEW_*`)                                       |
+| Deeplink               | OS-protocol spawn (`xdg-open`/`open`/`rundll32`) | Appium **`mobile: deepLink`**                                                                                    |
+| Logs                   | one channel (driver)                             | **two** — native device logs (logcat/syslog) + JS console over the realm bridge                                  |
+| CI                     | per provider, one OS matrix                      | **per platform** — Android (emulator) and iOS (simulator) are structurally different jobs                        |
+| Build for execute/mock | any build                                        | **debug/Metro build only** (the Hermes inspector / VM Service is debug-only)                                     |
 
 ## Package shape
 
@@ -77,17 +77,17 @@ export const baseConfig: Partial<Options.Testrunner>;             // see below
 
 Port the upstream `e2e/test/<framework>/*.spec.ts` set; they already call `browser.<framework>.*` and use `~`-accessibility-id selectors, so they transfer almost verbatim. Mobile inventory:
 
-| Spec | Covers | Notes |
-|---|---|---|
-| `api.spec.ts` | `browser.<framework>` surface present; basic `execute` | |
-| `application.spec.ts` | native find/tap over Appium — counter via `el()` | assert deltas, not absolutes (retries reuse the session) |
-| `execute.spec.ts` | execute statement/function/JSON round-trip/error | folds the desktop `execute-advanced`+`execute-data-types` into one |
-| `mocking.spec.ts` | `mock` + call history + restore | |
-| `logging.spec.ts` | frontend JS console capture + `emitEvent` | reads the run's `logs/<scenario>` via `currentLogDir` |
-| `contexts.spec.ts` | `listContexts`/`switchContext` (`NATIVE_APP`) | **the window→contexts rename** |
-| `deeplink.spec.ts` | `triggerDeeplink` resolves | trigger-only unless the fixture registers a scheme |
+| Spec                  | Covers                                                 | Notes                                                              |
+| --------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
+| `api.spec.ts`         | `browser.<framework>` surface present; basic `execute` |                                                                    |
+| `application.spec.ts` | native find/tap over Appium — counter via `el()`       | assert deltas, not absolutes (retries reuse the session)           |
+| `execute.spec.ts`     | execute statement/function/JSON round-trip/error       | folds the desktop `execute-advanced`+`execute-data-types` into one |
+| `mocking.spec.ts`     | `mock` + call history + restore                        |                                                                    |
+| `logging.spec.ts`     | frontend JS console capture + `emitEvent`              | reads the run's `logs/<scenario>` via `currentLogDir`              |
+| `contexts.spec.ts`    | `listContexts`/`switchContext` (`NATIVE_APP`)          | **the window→contexts rename**                                     |
+| `deeplink.spec.ts`    | `triggerDeeplink` resolves                             | trigger-only unless the fixture registers a scheme                 |
 
-`it('should …')` throughout. Pragmatic first slice: **standard** (api/application/execute/mocking/logging) + **deeplink** + **contexts**. Defer `multiremote` (needs 2 devices), `standalone`, `visual` (per-device baselines), `video` — and **document the omissions in the package README with the *why***. `test/lib/utils.ts` is the dioxus log-helper set (`currentLogDir`/`readWdioLogs`/…); `test/lib/helpers.ts` is the `el()` `~`-selector.
+`it('should …')` throughout. Pragmatic first slice: **standard** (api/application/execute/mocking/logging) + **deeplink** + **contexts**. Defer `multiremote` (needs 2 devices), `standalone`, `visual` (per-device baselines), `video` — and **document the omissions in the package README with the _why_**. `test/lib/utils.ts` is the dioxus log-helper set (`currentLogDir`/`readWdioLogs`/…); `test/lib/helpers.ts` is the `el()` `~`-selector.
 
 ### The JS-realm sub-axis (how `execute`/`mock` reach the scripting realm)
 
@@ -95,7 +95,7 @@ Independent of find/tap. Pick the channel matching the framework's engine (confi
 
 - **Hermes / CDP** (React Native) — reuses `@wdio/native-cdp-bridge` over Metro's inspector. Synchronous IIFEs only (Hermes can't eval `async`). Connect **lazily** on first command. **Tier 1** mock (transparent script-builder injection).
 - **Dart VM** (Flutter) — its own VM Service protocol; `evaluate` RPC for `execute`. Mock is **Tier 2** (cooperative contract — the app opts in via a Dart package; no transparent monkeypatch).
-- **WebView context** (Capacitor) — the realm *is* the webview; `execute`/`mock` run via W3C `browser.execute` in the `WEBVIEW_*` context. Tier 1, minimal new plumbing beyond context switching.
+- **WebView context** (Capacitor) — the realm _is_ the webview; `execute`/`mock` run via W3C `browser.execute` in the `WEBVIEW_*` context. Tier 1, minimal new plumbing beyond context switching.
 
 The converged **surface** (`execute`, `mock`, `clear/reset/restoreAllMocks`, `switchContext`, `triggerDeeplink`, `emitEvent`) stays identical — only the inner mechanism differs. Full detail: upstream `plumbing-mobile.md`.
 
@@ -115,11 +115,11 @@ Add jobs to `.github/workflows/_ci.reusable.yml`. They run on both WebdriverIO m
 
 ### Phase 6 — Docs
 
-Same as desktop: root `README.md` table row + run-commands block (note the `RN_PLATFORM` switch + the Appium-driver/SDK prerequisites), and a `packages/<name>/README.md` covering prerequisites, the build (scaffold) flow, each test type, and the **deferred test types** with the *why*. Link back to the upstream `@wdio/<framework>-service`.
+Same as desktop: root `README.md` table row + run-commands block (note the `RN_PLATFORM` switch + the Appium-driver/SDK prerequisites), and a `packages/<name>/README.md` covering prerequisites, the build (scaffold) flow, each test type, and the **deferred test types** with the _why_. Link back to the upstream `@wdio/<framework>-service`.
 
 ## Mobile gotchas (in addition to the SKILL.md list)
 
-1. **Appium is a *runner* dep, not a service dep.** List `@wdio/appium-service` in the package's devDependencies and compose `['appium', '<framework>']` at the config. Never add it to a service's own `package.json`.
+1. **Appium is a _runner_ dep, not a service dep.** List `@wdio/appium-service` in the package's devDependencies and compose `['appium', '<framework>']` at the config. Never add it to a service's own `package.json`.
 2. **Gate on the capability's `platformName`, never `process.platform`.** One host drives either OS over Appium; the discriminator lives on the cap.
 3. **Connect to the JS realm lazily.** The `before` warm-up races the inspector's post-launch registration; do the real connect on first `execute`/`mock`/`emitEvent`. Backgrounding the app kills the Hermes inspector — the bridge must re-attach on the next command.
 4. **Debug/Metro build is mandatory for execute/mock.** Release builds have no inspector/VM Service. Say so in the README; the fixture build script builds debug.

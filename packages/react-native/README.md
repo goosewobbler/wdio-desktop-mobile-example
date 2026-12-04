@@ -11,30 +11,33 @@ This is the first **mobile** package in the repo, and it diverges from the deskt
 
 ## What's in this package
 
-| Path | Description |
-|------|-------------|
-| `app/` | Committed fixture source overlay — `App.tsx` (counter UI + `globalThis.greet` + `DeviceEventEmitter` hook) + RN config |
-| `scripts/build-app.mjs` | Scaffolds the native RN project into `.rn-build/` and builds the debug artifact |
-| `wdio.base.conf.ts` | Appium capability builder, `appium`/`react-native` service factories, log-dir helpers, `baseConfig` |
-| `wdio.conf.ts` | Standard test run (api, application, execute, mocking, logging) |
-| `wdio.deeplink.conf.ts` | Deeplink test type |
-| `wdio.contexts.conf.ts` | Contexts test type (window→contexts) |
-| `test/` | Spec suite + `test/lib/` (the `~`-selector helper and log-reading helpers) |
+| Path                    | Description                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `app/`                  | Committed fixture source overlay — `App.tsx` (counter UI + `globalThis.greet` + `DeviceEventEmitter` hook) + RN config |
+| `scripts/build-app.mjs` | Scaffolds the native RN project into `.rn-build/` and builds the debug artifact                                        |
+| `wdio.base.conf.ts`     | Appium capability builder, `appium`/`react-native` service factories, log-dir helpers, `baseConfig`                    |
+| `wdio.conf.ts`          | Standard test run (api, application, execute, mocking, logging)                                                        |
+| `wdio.deeplink.conf.ts` | Deeplink test type                                                                                                     |
+| `wdio.contexts.conf.ts` | Contexts test type (window→contexts)                                                                                   |
+| `test/`                 | Spec suite + `test/lib/` (the `~`-selector helper and log-reading helpers)                                             |
 
 ## Prerequisites
 
 - **Node.js 22.12+** (the service engine requirement; the WDIO config uses `fs.globSync`).
 - **Appium drivers** installed into Appium's home (one-time):
+
   ```bash
   pnpm exec appium driver install uiautomator2   # Android
   pnpm exec appium driver install xcuitest        # iOS (macOS only)
   ```
 
 ### Android
+
 - Android SDK + platform-tools, an x86_64 emulator (API 35 recommended), JDK 17.
 
 ### iOS (macOS only)
-- Xcode + an iOS Simulator (default device: *iPhone 16*), CocoaPods.
+
+- Xcode + an iOS Simulator (default device: _iPhone 16_), CocoaPods.
 
 > **Debug / Metro build required.** `execute`, `mock`, and `emitEvent` drive the app's JS realm over
 > the Hermes inspector exposed by Metro, which is only present in debug builds. Native find/tap works
@@ -73,14 +76,14 @@ The spec suite depends on these fixture ids (Appium `~` accessibility-id selecto
 
 ## Known gaps / deferred test types
 
-| Gap | Detail |
-|-----|--------|
-| No `multiremote` | Needs two devices/emulators; the service's device-pool path is covered by the upstream service's own unit tests. |
-| No `standalone` | Deferred; the standard runner-driven flow is the primary manual-verification surface. |
-| No `visual` / `video` | Mobile visual baselines are per-device/arch and screen recording needs extra permissions — deferred. |
+| Gap                                   | Detail                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No `multiremote`                      | Needs two devices/emulators; the service's device-pool path is covered by the upstream service's own unit tests.                                                                                                                                                                                                                     |
+| No `standalone`                       | Deferred; the standard runner-driven flow is the primary manual-verification surface.                                                                                                                                                                                                                                                |
+| No `visual` / `video`                 | Mobile visual baselines are per-device/arch and screen recording needs extra permissions — deferred.                                                                                                                                                                                                                                 |
 | `deeplink` is manual-only (not in CI) | The fixture registers no URL scheme, so `triggerDeeplink`'s `am start` fallback can't resolve (and needs Appium relaxed-security). Mirrors upstream, which excludes Android deeplink from its required matrix. The `deeplink.spec.ts` + `test:deeplink` script are kept for manual runs; a scheme-handling fixture is a fast-follow. |
-| Single architecture | The fixture builds with the New Architecture (Fabric) — the RN 0.76 default, i.e. what users get. The exhaustive dual Paper/Fabric matrix lives upstream; this example verifies the default. |
-| Not on the `minimum` catalog | The service requires webdriverio 9 + Node 22, which the wdio-8 `minimum` catalog can't satisfy — the RN CI jobs are gated off it. |
+| Single architecture                   | The fixture builds with the New Architecture (Fabric) — the RN 0.76 default, i.e. what users get. The exhaustive dual Paper/Fabric matrix lives upstream; this example verifies the default.                                                                                                                                         |
+| Not on the `minimum` catalog          | The service requires webdriverio 9 + Node 22, which the wdio-8 `minimum` catalog can't satisfy — the RN CI jobs are gated off it.                                                                                                                                                                                                    |
 
 ## Upstream service
 

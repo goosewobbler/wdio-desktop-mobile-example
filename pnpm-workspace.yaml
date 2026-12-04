@@ -2,7 +2,7 @@ packages:
   - "packages/*"
 
 catalogs:
-  # WDIO 10 with compatible desktop/mobile service prereleases. 
+  # WDIO 10 with compatible desktop/mobile service prereleases.
   # Switch the services back to `latest` once the v10 supporting releases are available.
   default:
     electron: 45.6.1

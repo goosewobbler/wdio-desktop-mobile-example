@@ -5,6 +5,7 @@ Tauri test application for WebdriverIO desktop testing.
 ## Overview
 
 This package provides a Tauri application with comprehensive WebdriverIO testing support across three driver providers:
+
 - **embedded** - Native WebDriver (recommended)
 - **external** - Community tauri-driver (Windows/Linux only)
 - **crabnebula** - Commercial driver (all platforms)
@@ -115,17 +116,21 @@ The Tauri example is laid out as a **Cargo workspace** with `target/` at the wor
 ### Build Failures
 
 **Rust compilation errors**
+
 - Ensure Rust is up to date: `rustup update`
 
 **Missing dependencies**
+
 - Install platform-specific dependencies (see main README)
 
 ### Test Failures
 
 **Binary not found**
+
 - Run `pnpm build` first
 
 **Driver connection errors**
+
 - Check that the correct driver provider is configured
 - For CrabNebula, ensure `CN_API_KEY` is set on macOS
 

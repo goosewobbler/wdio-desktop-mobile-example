@@ -10,78 +10,78 @@ version: 2
 
 updates:
   # --- npm (workspace root) ---------------------------------------------
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "weekly"
     open-pull-requests-limit: 10
     labels:
-      - 'area:dependencies'
+      - "area:dependencies"
     groups:
       # Keep the WebdriverIO core + @wdio/* services version-aligned.
       wdio-dependencies:
         patterns:
-          - '@wdio/*'
-          - 'webdriver'
-          - 'webdriverio'
+          - "@wdio/*"
+          - "webdriver"
+          - "webdriverio"
       # Bump @tauri-apps/* npm packages together so the JS API/CLI stay
       # aligned with each other and with the Rust tauri crates. Land this
       # alongside the cargo PR for the Tauri example.
       tauri-apps:
         patterns:
-          - '@tauri-apps/*'
+          - "@tauri-apps/*"
       production-dependencies:
-        dependency-type: 'production'
+        dependency-type: "production"
         patterns:
-          - '*'
+          - "*"
         exclude-patterns:
-          - '@wdio/*'
-          - 'webdriver'
-          - 'webdriverio'
-          - '@tauri-apps/*'
+          - "@wdio/*"
+          - "webdriver"
+          - "webdriverio"
+          - "@tauri-apps/*"
       development-dependencies:
-        dependency-type: 'development'
+        dependency-type: "development"
         patterns:
-          - '*'
+          - "*"
         exclude-patterns:
-          - '@wdio/*'
-          - 'webdriver'
-          - 'webdriverio'
-          - '@tauri-apps/*'
+          - "@wdio/*"
+          - "webdriver"
+          - "webdriverio"
+          - "@tauri-apps/*"
     ignore:
       # Ignore major updates for all packages.
-      - dependency-name: '*'
-        update-types: ['version-update:semver-major']
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
       # Pin electron-builder entirely — its updates tend to break things.
-      - dependency-name: 'electron-builder'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor', 'version-update:semver-patch']
+      - dependency-name: "electron-builder"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
 
   # --- GitHub Actions ----------------------------------------------------
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "weekly"
     open-pull-requests-limit: 10
     labels:
-      - 'area:dependencies'
+      - "area:dependencies"
 
   # --- cargo (Tauri + Dioxus fixture apps) ------------------------------
   # Cargo.lock is committed, so drift arrives as a gated, reviewable PR
   # instead of an ambient CI break.
-  - package-ecosystem: 'cargo'
+  - package-ecosystem: "cargo"
     directories:
-      - '/packages/tauri'
-      - '/packages/dioxus'
+      - "/packages/tauri"
+      - "/packages/dioxus"
     schedule:
-      interval: 'weekly'
+      interval: "weekly"
     open-pull-requests-limit: 10
     labels:
-      - 'area:dependencies'
+      - "area:dependencies"
     groups:
       cargo-dependencies:
         patterns:
-          - '*'
+          - "*"
     ignore:
       # Ignore major updates (mirrors the npm policy above).
-      - dependency-name: '*'
-        update-types: ['version-update:semver-major']
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]

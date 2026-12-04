@@ -12,14 +12,14 @@ overlays the files here (`App.tsx`, `index.js`, `app.json`), and builds the debu
 
 Every interactive element exposes a stable accessibility id (Appium `~` selector) and `testID`:
 
-| Selector | Element |
-|----------|---------|
-| `app-title` | Title text |
-| `counter` | The current count |
-| `increment-button` | `+` |
-| `decrement-button` | `−` |
-| `reset-button` | `Reset` |
-| `status` | Last-action status line |
+| Selector           | Element                 |
+| ------------------ | ----------------------- |
+| `app-title`        | Title text              |
+| `counter`          | The current count       |
+| `increment-button` | `+`                     |
+| `decrement-button` | `−`                     |
+| `reset-button`     | `Reset`                 |
+| `status`           | Last-action status line |
 
 ## Hooks for `execute` / `mock` / `emitEvent`
 
