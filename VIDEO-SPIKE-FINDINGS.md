@@ -8,14 +8,14 @@ Spike branch: `feat/video-recording-spike`. PR: #124.
 
 **All 16 video cells passed.** No exclusions needed beyond the one we predicted (`(macos-latest, tauri-crabnebula, video)` due to Screen Recording / TCC).
 
-| App | Provider | macOS | Linux | Windows |
-|---|---|---|---|---|
-| electron-builder | wdio-electron | ✅ | ✅ | ✅ |
-| electron-forge | wdio-electron | ✅ | ✅ | ✅ |
-| electron-script | wdio-electron | ✅ | ✅ | ✅ |
-| tauri | embedded | ✅ | ✅ | ✅ |
-| tauri | official | n/a (skipped on macOS) | ✅ | ✅ |
-| tauri | crabnebula | n/a (excluded) | ✅ | ✅ |
+| App              | Provider      | macOS                  | Linux | Windows |
+| ---------------- | ------------- | ---------------------- | ----- | ------- |
+| electron-builder | wdio-electron | ✅                     | ✅    | ✅      |
+| electron-forge   | wdio-electron | ✅                     | ✅    | ✅      |
+| electron-script  | wdio-electron | ✅                     | ✅    | ✅      |
+| tauri            | embedded      | ✅                     | ✅    | ✅      |
+| tauri            | official      | n/a (skipped on macOS) | ✅    | ✅      |
+| tauri            | crabnebula    | n/a (excluded)         | ✅    | ✅      |
 
 **Recommendation: `wdio-video-reporter` works as-is. Document it in `wdio-desktop-mobile/docs/video-recording.md` mirroring the visual-testing doc, and flip the ROADMAP's "Cross-cutting Capabilities" video row from 🔍 to ✅.**
 
@@ -54,11 +54,7 @@ import VideoReporter from 'wdio-video-reporter';
 import { asVideoConfig } from '../../wdio.video.shared.ts';
 import { config as base } from './wdio.conf.ts';
 
-export const config = asVideoConfig(
-  base,
-  join(__dirname, '__video__', process.platform, process.arch),
-  VideoReporter,
-);
+export const config = asVideoConfig(base, join(__dirname, '__video__', process.platform, process.arch), VideoReporter);
 ```
 
 The `VideoReporter` is imported per-package (where it's installed via `catalog:default`) and passed into the workspace-root helper, because the helper itself lives where the package isn't resolvable.

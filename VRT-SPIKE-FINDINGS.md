@@ -1,19 +1,19 @@
 # VRT spike findings — `@wdio/visual-service` v9.2.2 with `@wdio/electron-service` and `@wdio/tauri-service`
 
-Goal: validate that the official WebdriverIO visual service composes cleanly with the desktop services in this repo, before recommending it as the VRT path in `wdio-desktop-mobile`. The headline question — *do users get a working VRT story by adding `services: [..., 'visual']`?* — is answered below.
+Goal: validate that the official WebdriverIO visual service composes cleanly with the desktop services in this repo, before recommending it as the VRT path in `wdio-desktop-mobile`. The headline question — _do users get a working VRT story by adding `services: [..., 'visual']`?_ — is answered below.
 
 Spike machine: macOS (darwin/arm64), Node 24.14, pnpm 10.27, Electron 37.10.3, Tauri v2.
 
 ## TL;DR
 
-| App | Provider | First run (autoSaveBaseline) | Match | Diff (probe) | Notes |
-|---|---|---|---|---|---|
-| electron-builder | wdio-electron | ✅ baseline written | ✅ 0% | ✅ 18.1% on heading change | Window 200×272 (app default) |
-| electron-forge | wdio-electron | ✅ baseline written | ✅ 0% | (not retested — same code path) | Same shape as builder |
-| electron-script | wdio-electron | ✅ baseline written | ✅ 0% | (not retested — same code path) | Same shape as builder |
-| tauri | embedded | ✅ baseline written | ✅ 0% | ✅ 0.93% on counter change | WKWebView via custom W3C handler |
-| tauri | crabnebula | ✅ baseline written (after permission) | ✅ 0% | (not retested) | **Captures native chrome** — see §3 |
-| tauri | official | n/a (skipped on macOS) | n/a | n/a | Linux/Windows only — needs CI follow-up |
+| App              | Provider      | First run (autoSaveBaseline)           | Match | Diff (probe)                    | Notes                                   |
+| ---------------- | ------------- | -------------------------------------- | ----- | ------------------------------- | --------------------------------------- |
+| electron-builder | wdio-electron | ✅ baseline written                    | ✅ 0% | ✅ 18.1% on heading change      | Window 200×272 (app default)            |
+| electron-forge   | wdio-electron | ✅ baseline written                    | ✅ 0% | (not retested — same code path) | Same shape as builder                   |
+| electron-script  | wdio-electron | ✅ baseline written                    | ✅ 0% | (not retested — same code path) | Same shape as builder                   |
+| tauri            | embedded      | ✅ baseline written                    | ✅ 0% | ✅ 0.93% on counter change      | WKWebView via custom W3C handler        |
+| tauri            | crabnebula    | ✅ baseline written (after permission) | ✅ 0% | (not retested)                  | **Captures native chrome** — see §3     |
+| tauri            | official      | n/a (skipped on macOS)                 | n/a   | n/a                             | Linux/Windows only — needs CI follow-up |
 
 **Conclusion: `@wdio/visual-service` works as the VRT solution for both `@wdio/electron-service` and `@wdio/tauri-service` on the embedded provider, with no upstream changes required.** The only caveats are on the Tauri side (per-provider quirks documented below).
 
@@ -48,7 +48,12 @@ export const visualService: Services.ServiceEntry = [
 // Tauri — must be per-provider (see §3)
 export function visualService(provider: DriverProvider): Services.ServiceEntry {
   const root = join(__dirname, '__visual__', process.platform, process.arch, provider);
-  return ['visual', { /* same options, root differs */ }];
+  return [
+    'visual',
+    {
+      /* same options, root differs */
+    },
+  ];
 }
 ```
 
@@ -81,32 +86,38 @@ const stabilise = async () => {
 ## What's surprising / what users need to know
 
 ### 1. The Electron window is tiny (200×272) by default
-The example apps don't set an explicit window size, so the OS-default opens at ~200×272. That's *fine* for VRT — it's still pixel-deterministic and the gradient + h1 render correctly — but a real user would normally pin a sensible size in the WDIO config (`browser.setWindowSize`) or in the app itself before asserting. Worth calling out in the docs.
+
+The example apps don't set an explicit window size, so the OS-default opens at ~200×272. That's _fine_ for VRT — it's still pixel-deterministic and the gradient + h1 render correctly — but a real user would normally pin a sensible size in the WDIO config (`browser.setWindowSize`) or in the app itself before asserting. Worth calling out in the docs.
 
 ### 2. `{logName}` placeholder produces a literal double-dash when unset
+
 A template of `'{tag}-{logName}-{width}x{height}'` with no `logName` configured renders as `home--200x272.png`. Cosmetic. We dropped `{logName}` from our template (`'{tag}-{width}x{height}'`). Possible upstream-issue candidate to make the placeholder collapse cleanly when empty.
 
 ### 3. **Tauri providers produce structurally different screenshots**
+
 This is the most important finding for our docs.
 
 - **Embedded provider** screenshot is **webview-only** (gradient + content). 600×372, no OS chrome.
-- **CrabNebula provider** screenshot is **OS-window-level**: title bar rendered at the top, native window border, and the webview content cropped to fit underneath. 600×372 — *same dimensions*, different content.
+- **CrabNebula provider** screenshot is **OS-window-level**: title bar rendered at the top, native window border, and the webview content cropped to fit underneath. 600×372 — _same dimensions_, different content.
 
 A baseline captured against one provider mismatches the other by ~28%. This means **baselines must be partitioned per Tauri provider**, not just per-OS/arch. The spike's solution: take `provider` as a function arg in `visualService(provider)` and put the baselines under `__visual__/<platform>/<arch>/<provider>/...`.
 
 This also means **CrabNebula effectively delivers `nativeScreenshot()`** for free on macOS — at least for a single window. That weakens the case for our in-flight `nativeScreenshot()` work even further: CrabNebula users get native-chrome capture today, embedded-provider users don't need it (per the prior framing that native chrome doesn't matter).
 
 ### 4. CrabNebula on macOS needs Screen Recording permission for the host process
-First run inside an IDE (Cursor / VS Code / iTerm) triggers a macOS permission prompt — and the request that triggered it *fails* with `WebDriverError: invalid webdriver response when running "screenshot"`. Subsequent runs succeed. CI implications:
+
+First run inside an IDE (Cursor / VS Code / iTerm) triggers a macOS permission prompt — and the request that triggered it _fails_ with `WebDriverError: invalid webdriver response when running "screenshot"`. Subsequent runs succeed. CI implications:
 
 - The CI runner's launching process must have Screen Recording permission pre-granted.
 - A first-run-after-update may flake; document a one-time prompt-and-grant step in the setup guide.
 - This is a **CrabNebula-side** behaviour (their driver does OS-level capture, presumably via AVFoundation/ScreenCaptureKit), not a `@wdio/visual-service` issue.
 
 ### 5. The official Tauri driver path passes on Windows but hangs on Linux
+
 CI matrix run 1 confirmed `tauri-official-visual` works on Windows (msedgedriver + WebView2). Linux (tauri-driver + WebKitGTK + WebDriver Classic) hits the visual-service `before()` hook hang documented in §"CI matrix run 1" below. macOS is correctly skipped by `skipOnMacOS()`. The Linux cell is excluded from the matrix until the upstream interaction is investigated.
 
 ### 6. Per-OS / per-arch baselines are mandatory
+
 Same app, same provider, different OS → different font rendering, different cursor blink positions, different whitespace allowances. The `__visual__/<platform>/<arch>/...` layout used here is the cheapest sane convention. Anyone wanting one-baseline-for-all-OSes needs Applitools (research notes flagged this).
 
 ## Recommended user-facing config (for `wdio-desktop-mobile` docs)
@@ -124,7 +135,7 @@ const visualService: Services.ServiceEntry = [
   {
     baselineFolder: `./__visual__/${process.platform}/${process.arch}/baseline`,
     screenshotPath: `./__visual__/${process.platform}/${process.arch}/actual`,
-    autoSaveBaseline: !process.env.CI,    // local-friendly, CI-strict
+    autoSaveBaseline: !process.env.CI, // local-friendly, CI-strict
     formatImageName: '{tag}-{width}x{height}',
   },
 ];
@@ -132,7 +143,7 @@ const visualService: Services.ServiceEntry = [
 export const config = {
   // ...
   services: [
-    ['electron', {}],     // or ['tauri-service', { driverProvider: ... }]
+    ['electron', {}], // or ['tauri-service', { driverProvider: ... }]
     visualService,
   ],
 };
@@ -151,7 +162,7 @@ const baselineRoot = `./__visual__/${process.platform}/${process.arch}/${driverP
    - Embedded provider: native chrome = OS-rendered, not interesting (per prior framing).
    - CrabNebula provider: already captures native chrome via OS-level Screen Recording.
    - Official provider: presumably webview-only like embedded — to be confirmed.
-   The branch should likely retire unmerged. If we keep it, frame it as a debug/QA-screenshot utility.
+     The branch should likely retire unmerged. If we keep it, frame it as a debug/QA-screenshot utility.
 3. **A small "stabiliseForScreenshot" helper in `native-utils`** (the Playwright recipe captured above) is still worth shipping — it's 10 lines and saves users repeating it.
 4. **Document the permission requirement** for CrabNebula + macOS — it's a CI footgun.
 5. **Add a `provider` placeholder convention** to the Tauri docs section so users don't accidentally cross-contaminate baselines.
@@ -160,14 +171,14 @@ const baselineRoot = `./__visual__/${process.platform}/${process.arch}/${driverP
 
 After the first matrix run on PR #123:
 
-| Job | macOS | Linux | Windows |
-|---|---|---|---|
-| electron-builder-visual | ✅ | ✅ | ✅ |
-| electron-forge-visual | ✅ | ✅ | ✅ |
-| electron-script-visual | ✅ | ✅ | ✅ |
-| tauri-embedded-visual | ✅ | ✅ | ❌ ~0.5% pixel noise |
-| tauri-official-visual | n/a (excluded) | ❌ executeAsync hang | ❌ ~0.5% pixel noise |
-| tauri-crabnebula-visual | n/a (excluded) | ✅ | ✅ |
+| Job                     | macOS          | Linux                | Windows              |
+| ----------------------- | -------------- | -------------------- | -------------------- |
+| electron-builder-visual | ✅             | ✅                   | ✅                   |
+| electron-forge-visual   | ✅             | ✅                   | ✅                   |
+| electron-script-visual  | ✅             | ✅                   | ✅                   |
+| tauri-embedded-visual   | ✅             | ✅                   | ❌ ~0.5% pixel noise |
+| tauri-official-visual   | n/a (excluded) | ❌ executeAsync hang | ❌ ~0.5% pixel noise |
+| tauri-crabnebula-visual | n/a (excluded) | ✅                   | ✅                   |
 
 Two distinct issues, both addressed before re-running the matrix:
 
@@ -180,6 +191,7 @@ WebView2 / Chromium on Windows produces ~0.5% pixel-level mismatch between two c
 ### Issue 2 — Linux+official (tauri-driver + WebKitGTK) hangs in the visual-service `before` hook
 
 Stack trace:
+
 ```
 WebDriverError: The operation was aborted due to timeout when running "execute/async"
   at async getInstanceData (.../@wdio/visual-service/dist/utils.js:167)
@@ -194,6 +206,7 @@ When the timeout fires, the service's `before()` hook throws, but the test runne
 **Fix for the spike**: exclude `(ubuntu-latest, tauri-official, visual)` from the matrix and document. Locally / on Windows / via embedded / via CrabNebula the same flow works fine, so this is specifically a tauri-driver+WebKitGTK+executeAsync interaction.
 
 **Open follow-ups** (worth investigating but not blocking this spike):
+
 - Reproduce locally with verbose WDIO logs to see exactly where the hang occurs inside WebKitGTKDriver.
 - Confirm whether disabling the `patchedExecute` wrapping makes the issue go away — that would localise the problem to either the wrapper or the underlying driver.
 - Possibly file an issue against `@wdio/tauri-service` for the `executeAsync` wrapping interaction, or against `tauri-driver`'s WebKitWebDriver bridge.

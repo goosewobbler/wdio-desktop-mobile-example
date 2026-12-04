@@ -5,6 +5,7 @@
 Comprehensive testing examples for desktop and mobile applications using WebdriverIO.
 
 This repository provides working examples of testing applications with:
+
 - **Electron** (CommonJS and ESM builds)
 - **Tauri** (with three driver provider modes: external, CrabNebula, and embedded)
 - **Dioxus** (Rust desktop, embedded driver)
@@ -17,19 +18,19 @@ This monorepo contains the test packages below, mirroring the test fixture
 taxonomy from the upstream [`wdio-desktop-mobile`](https://github.com/webdriverio/desktop-mobile)
 E2E suite.
 
-| Package | Framework | Build Tool | Description |
-|---------|-----------|------------|-------------|
-| `electron-builder` | Electron | electron-builder | Packaged Electron app, default mode |
-| `electron-forge` | Electron | electron-forge | Packaged Electron app, forge variant |
-| `electron-script` | Electron | electron-vite | Direct `electron .` execution, no packaging |
-| `tauri` | Tauri | tauri-cli | Rust-based Tauri app with three driver providers |
-| `dioxus` | Dioxus | cargo | Rust-based Dioxus app with embedded driver |
-| `electrobun` | Electrobun | Bun + CEF | Electrobun app. macOS CI runs standard only |
-| `electron-browser` | Electron | static page | Browser mode, no native binary |
-| `tauri-browser` | Tauri | static page | Browser mode, no native binary |
-| `dioxus-browser` | Dioxus | static page | Browser mode, no native binary |
-| `react-native` | React Native | Metro + Gradle/Xcode | Mobile app driven by Appium on Android + iOS |
-| `flutter` | Flutter | Flutter SDK (Gradle/Xcode) | Mobile app driven by Appium on Android + iOS |
+| Package            | Framework    | Build Tool                 | Description                                      |
+| ------------------ | ------------ | -------------------------- | ------------------------------------------------ |
+| `electron-builder` | Electron     | electron-builder           | Packaged Electron app, default mode              |
+| `electron-forge`   | Electron     | electron-forge             | Packaged Electron app, forge variant             |
+| `electron-script`  | Electron     | electron-vite              | Direct `electron .` execution, no packaging      |
+| `tauri`            | Tauri        | tauri-cli                  | Rust-based Tauri app with three driver providers |
+| `dioxus`           | Dioxus       | cargo                      | Rust-based Dioxus app with embedded driver       |
+| `electrobun`       | Electrobun   | Bun + CEF                  | Electrobun app. macOS CI runs standard only      |
+| `electron-browser` | Electron     | static page                | Browser mode, no native binary                   |
+| `tauri-browser`    | Tauri        | static page                | Browser mode, no native binary                   |
+| `dioxus-browser`   | Dioxus       | static page                | Browser mode, no native binary                   |
+| `react-native`     | React Native | Metro + Gradle/Xcode       | Mobile app driven by Appium on Android + iOS     |
+| `flutter`          | Flutter      | Flutter SDK (Gradle/Xcode) | Mobile app driven by Appium on Android + iOS     |
 
 All Electron packages are ESM. CJS coverage lives in upstream's package-tests
 suite (out of scope for this manual-verification example).
@@ -37,17 +38,21 @@ suite (out of scope for this manual-verification example).
 ## Prerequisites
 
 ### All Platforms
+
 - **Node.js** `>=22.23.4 <23`, `>=24.22.1 <25`, or `>=26.12.1`
 - **pnpm** 10.x
 
 ### Tauri-Specific Requirements
+
 - **Rust** (latest stable) - [Install Rust](https://www.rust-lang.org/tools/install)
 - **Platform-specific dependencies**:
 
 #### macOS
+
 - Xcode Command Line Tools: `xcode-select --install`
 
 #### Linux
+
 ```bash
 # Ubuntu/Debian
 sudo apt-get update
@@ -58,24 +63,27 @@ sudo dnf install -y gtk3-devel webkit2gtk3-devel libappindicator-gtk3-devel libr
 ```
 
 #### Windows
+
 - Microsoft Visual Studio C++ Build Tools
 - WebView2 runtime (usually pre-installed on Windows 10/11)
 
 ### React Native–Specific Requirements
+
 - **Appium** drivers, installed once into Appium's home:
   - Android: `pnpm --filter=@wdio-desktop-mobile-example/react-native exec appium driver install uiautomator2`
   - iOS: `pnpm --filter=@wdio-desktop-mobile-example/react-native exec appium driver install xcuitest`
 - **Android:** Android SDK + an x86_64 emulator (API 35), JDK 17.
-- **iOS (macOS only):** Xcode + an iOS Simulator (e.g. *iPhone 16*), CocoaPods.
+- **iOS (macOS only):** Xcode + an iOS Simulator (e.g. _iPhone 16_), CocoaPods.
 
 See [`packages/react-native/README.md`](packages/react-native/README.md) for the full setup.
 
 ### Flutter–Specific Requirements
+
 - **Flutter SDK** 3.35.x (`flutter` on PATH) — [Install Flutter](https://docs.flutter.dev/get-started/install).
 - **Appium** Flutter driver, installed once into Appium's home (it bundles uiautomator2/xcuitest):
   - `pnpm --filter=@wdio-desktop-mobile-example/flutter exec appium driver install --source=npm appium-flutter-driver`
 - **Android:** Android SDK + an x86_64 emulator (API 35), JDK 17.
-- **iOS (macOS only):** Xcode + an iOS Simulator (e.g. *iPhone 16*), CocoaPods.
+- **iOS (macOS only):** Xcode + an iOS Simulator (e.g. _iPhone 16_), CocoaPods.
 
 > The Dart-side `wdio_flutter` contract is not yet on pub.dev, so only find/tap + contexts run; the
 > execute/mock/emitEvent specs are written but deferred. See
@@ -140,6 +148,7 @@ packages/
 ```
 
 Each Electron package shares the same source layout:
+
 ```
 src/main/index.ts          # Main process
 src/preload/index.ts       # Preload bridge
@@ -154,6 +163,7 @@ test/multiremote/          # Multiremote specs
 ```
 
 Tauri layout (Cargo workspace — `target/` at the workspace root, `src-tauri/` as a member):
+
 ```
 Cargo.toml                 # Workspace root
 src-tauri/                 # Rust backend (18 commands + splash + deeplink)
@@ -171,6 +181,7 @@ test/lib/utils.ts          # Log-reading helpers shared by spec files
 ```
 
 Dioxus layout (single-crate workspace — `target/` at the workspace root):
+
 ```
 Cargo.toml                 # Workspace root + single package
 src/main.rs                # Rust app with WDIO commands + counter UI
@@ -186,6 +197,7 @@ scripts/run-standalone.mjs # Sequential standalone spec runner
 ```
 
 React Native layout (Appium-driven — no committed native project; the app is scaffolded at build time):
+
 ```
 app/                       # Committed fixture source overlay (App.tsx + JS config)
 .rn-build/                 # Generated RN project (gitignored; scaffolded by build-app.mjs)
@@ -199,6 +211,7 @@ test/lib/                  # el() selector helper + log-reading helpers
 ```
 
 Flutter layout (Appium-driven via appium-flutter-driver — same shape as React Native; native project scaffolded at build time):
+
 ```
 app/lib/main.dart          # Committed fixture source (stripped of the unpublished wdio_flutter contract)
 app/pubspec.yaml           # Fixture deps (flutter + flutter_driver; no wdio_flutter yet)
@@ -234,6 +247,7 @@ The Tauri package supports three driver providers, each with four test types
 (standard, multiremote, deeplink, standalone).
 
 #### 1. Embedded Driver (Recommended)
+
 Native WebDriver support — no external driver needed. Works on all platforms.
 
 ```bash
@@ -245,6 +259,7 @@ pnpm test:tauri:embedded:standalone
 ```
 
 #### 2. Official Driver
+
 Community tauri-driver. Windows and Linux only (no macOS support — config
 exits with code 78 on macOS).
 
@@ -256,6 +271,7 @@ pnpm test:tauri:external:standalone
 ```
 
 #### 3. CrabNebula Driver
+
 Commercial driver with enhanced features. Requires `CN_API_KEY` on macOS only
 (Linux/Windows work without it). Add the key to `.env` (see `.env.example`)
 and the scripts will load it automatically via `dotenv`.
@@ -345,11 +361,11 @@ so a separate `ci:*` per-package script is not needed.
 
 ## Driver Provider Comparison
 
-| Provider | Platforms | External Driver | Notes |
-|----------|-----------|-----------------|-------|
-| **embedded** | All | No | Recommended. Native WebDriver support built into the app |
-| **external** | Windows, Linux | Yes | Community tauri-driver. Not available on macOS |
-| **crabnebula** | All | Yes | Commercial. Best for CI/CD. Requires API key on macOS |
+| Provider       | Platforms      | External Driver | Notes                                                    |
+| -------------- | -------------- | --------------- | -------------------------------------------------------- |
+| **embedded**   | All            | No              | Recommended. Native WebDriver support built into the app |
+| **external**   | Windows, Linux | Yes             | Community tauri-driver. Not available on macOS           |
+| **crabnebula** | All            | Yes             | Commercial. Best for CI/CD. Requires API key on macOS    |
 
 ## Tauri App Features
 
@@ -366,6 +382,7 @@ The Tauri test app includes:
 ## Test Coverage
 
 ### Electron Tests (per package — builder/forge/script)
+
 - API execution & app metadata (`api.spec.ts`)
 - Application lifecycle (`application.spec.ts`)
 - DOM queries (`dom.spec.ts`)
@@ -374,6 +391,7 @@ The Tauri test app includes:
 - Multiremote — two browser instances (`multiremote/api.spec.ts`)
 
 ### Tauri Tests
+
 - API execution (`api.spec.ts`)
 - Application launch & args (`application.spec.ts`)
 - Command mocking (`mocking.spec.ts`)
@@ -390,11 +408,13 @@ The Tauri test app includes:
 ## Architecture
 
 ### Electron Apps
+
 - **Main Process**: Node.js environment with Electron APIs
 - **Preload Script**: Secure bridge between main and renderer
 - **Renderer**: Chromium-based UI with test interactions
 
 ### Tauri App
+
 - **Rust Backend**: Native commands exposed to frontend
 - **Frontend**: Web-based UI with Tauri API integration
 - **WDIO Plugin**: Enables mocking and backend access
@@ -403,7 +423,8 @@ The Tauri test app includes:
 ## Dependencies
 
 All dependencies are sourced from:
-- **npm** - Node.js packages (@wdio/*, electron, tauri-apps/*)
+
+- **npm** - Node.js packages (@wdio/_, electron, tauri-apps/_)
 - **crates.io** - Rust crates (tauri, tauri-plugin-wdio, etc.)
 
 ## Troubleshooting
@@ -411,23 +432,29 @@ All dependencies are sourced from:
 ### Tauri Build Issues
 
 **Error: `cargo not found`**
+
 - Install Rust: https://www.rust-lang.org/tools/install
 
 **Error: Missing system libraries (Linux)**
+
 - Install platform dependencies (see Prerequisites)
 
 **Error: WebView2 not found (Windows)**
+
 - Install WebView2 runtime or use Windows 10/11
 
 ### Test Issues
 
 **Tests timeout on first run**
+
 - Tauri apps need to be built first: `pnpm build`
 
 **Official driver fails on macOS**
+
 - Official driver doesn't support macOS. Use embedded or CrabNebula.
 
 **CrabNebula tests fail on macOS**
+
 - Set `CN_API_KEY` environment variable
 
 ## Contributing

@@ -19,44 +19,47 @@ Flutter's `execute`/`mock`/`emitEvent` are **cooperative** (Dart is AOT-compiled
 
 `wdio_flutter` is **not published to pub.dev yet**, so this fixture is **stripped** to the surface that doesn't need it — it keeps only `enableFlutterDriverExtension()` (for the `FLUTTER` context) and the `ValueKey` widget tree. The specs that drive the Dart VM bridge are **written but deferred** (kept as files, excluded from every running wdio config), so re-enabling them is a small, documented change when the package ships — see **[Re-enable path](#re-enable-path-when-wdio_flutter-publishes)**.
 
-| Spec | Drives | Status |
-|------|--------|--------|
-| `api.spec.ts` | `browser.flutter` surface presence + `isMockFunction` (client-side) | ✅ runs |
-| `application.spec.ts` | find/tap — `byValueKey`/`byText` + `.tap()` on the counter | ✅ runs |
-| `contexts.spec.ts` | `listContexts`/`switchContext` (`NATIVE_APP` ↔ `FLUTTER`) | ✅ runs |
-| `deeplink.spec.ts` | `triggerDeeplink` (Appium `mobile: deepLink`) | ✅ runs (own config; not in CI) |
-| `execute.spec.ts` | named handlers via `wdioHandlers` | ⏸ deferred — needs `wdio_flutter` |
-| `mocking.spec.ts` | the `wdioRegistry` seam | ⏸ deferred — needs `wdio_flutter` |
-| `emitEvent.spec.ts` | the `wdioEvents` bus | ⏸ deferred — needs `wdio_flutter` |
-| `logging.spec.ts` | log forwarding over the VM Service bridge | ⏸ deferred — needs `wdio_flutter` |
+| Spec                  | Drives                                                              | Status                            |
+| --------------------- | ------------------------------------------------------------------- | --------------------------------- |
+| `api.spec.ts`         | `browser.flutter` surface presence + `isMockFunction` (client-side) | ✅ runs                           |
+| `application.spec.ts` | find/tap — `byValueKey`/`byText` + `.tap()` on the counter          | ✅ runs                           |
+| `contexts.spec.ts`    | `listContexts`/`switchContext` (`NATIVE_APP` ↔ `FLUTTER`)           | ✅ runs                           |
+| `deeplink.spec.ts`    | `triggerDeeplink` (Appium `mobile: deepLink`)                       | ✅ runs (own config; not in CI)   |
+| `execute.spec.ts`     | named handlers via `wdioHandlers`                                   | ⏸ deferred — needs `wdio_flutter` |
+| `mocking.spec.ts`     | the `wdioRegistry` seam                                             | ⏸ deferred — needs `wdio_flutter` |
+| `emitEvent.spec.ts`   | the `wdioEvents` bus                                                | ⏸ deferred — needs `wdio_flutter` |
+| `logging.spec.ts`     | log forwarding over the VM Service bridge                           | ⏸ deferred — needs `wdio_flutter` |
 
 ## What's in this package
 
-| Path | Description |
-|------|-------------|
-| `app/lib/main.dart` | Committed fixture source (counter UI; stripped of the `wdio_flutter` wiring) |
-| `app/pubspec.yaml` | Fixture deps — `flutter` + `flutter_driver` only (no `wdio_flutter` yet) |
-| `scripts/build-app.mjs` | Scaffolds the native project into `.flutter-build/` and builds the debug artifact |
-| `wdio.base.conf.ts` | Appium capability builder, `appium`/`flutter` service factories, log helpers, `baseConfig` |
-| `wdio.conf.ts` | Standard test run (api, application) |
-| `wdio.deeplink.conf.ts` | Deeplink test type |
-| `wdio.contexts.conf.ts` | Contexts test type (window→contexts) |
-| `test/` | Spec suite + `test/lib/` (log-reading helpers) |
+| Path                    | Description                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------ |
+| `app/lib/main.dart`     | Committed fixture source (counter UI; stripped of the `wdio_flutter` wiring)               |
+| `app/pubspec.yaml`      | Fixture deps — `flutter` + `flutter_driver` only (no `wdio_flutter` yet)                   |
+| `scripts/build-app.mjs` | Scaffolds the native project into `.flutter-build/` and builds the debug artifact          |
+| `wdio.base.conf.ts`     | Appium capability builder, `appium`/`flutter` service factories, log helpers, `baseConfig` |
+| `wdio.conf.ts`          | Standard test run (api, application)                                                       |
+| `wdio.deeplink.conf.ts` | Deeplink test type                                                                         |
+| `wdio.contexts.conf.ts` | Contexts test type (window→contexts)                                                       |
+| `test/`                 | Spec suite + `test/lib/` (log-reading helpers)                                             |
 
 ## Prerequisites
 
 - **Node.js 22.12+** (the service engine requirement).
 - **Flutter SDK** 3.35.x (`flutter` on PATH) — [Install Flutter](https://docs.flutter.dev/get-started/install).
 - **Appium Flutter driver** installed into Appium's home (one-time; it bundles uiautomator2/xcuitest):
+
   ```bash
   pnpm exec appium driver install --source=npm appium-flutter-driver
   ```
 
 ### Android
+
 - Android SDK + platform-tools, an x86_64 emulator (API 35 recommended), JDK 17.
 
 ### iOS (macOS only)
-- Xcode + an iOS Simulator (default device: *iPhone 16*), CocoaPods.
+
+- Xcode + an iOS Simulator (default device: _iPhone 16_), CocoaPods.
 
 > **Debug build required for the deferred specs.** `execute`/`mock`/`emitEvent` attach to the Dart VM
 > Service, which only debug/profile builds expose. The build script builds debug throughout; find/tap
@@ -110,14 +113,14 @@ become live again when the `wdio_flutter` wiring is restored.)
 
 ## Known gaps / deferred test types
 
-| Gap | Detail |
-|-----|--------|
-| `execute` / `mock` / `emitEvent` / `logging` | Deferred until `wdio_flutter` publishes to pub.dev (see above). Written-but-excluded. |
-| No `multiremote` | Needs two devices/emulators; the service's device-pool path is covered by upstream unit tests. |
-| No `standalone` | Deferred; the standard runner-driven flow is the primary manual-verification surface. |
-| No `visual` / `video` | Mobile visual baselines are per-device/arch and screen recording needs extra permissions — deferred. |
-| `deeplink` is manual-only (not in CI) | The fixture registers no URL scheme, so `triggerDeeplink` is trigger-only. The `deeplink.spec.ts` + `test:deeplink` script are kept for manual runs. |
-| Not on the `minimum` catalog | The service requires webdriverio 9 + Node 22, which the wdio-8 `minimum` catalog can't satisfy — the Flutter CI jobs are gated off it. |
+| Gap                                          | Detail                                                                                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `execute` / `mock` / `emitEvent` / `logging` | Deferred until `wdio_flutter` publishes to pub.dev (see above). Written-but-excluded.                                                                |
+| No `multiremote`                             | Needs two devices/emulators; the service's device-pool path is covered by upstream unit tests.                                                       |
+| No `standalone`                              | Deferred; the standard runner-driven flow is the primary manual-verification surface.                                                                |
+| No `visual` / `video`                        | Mobile visual baselines are per-device/arch and screen recording needs extra permissions — deferred.                                                 |
+| `deeplink` is manual-only (not in CI)        | The fixture registers no URL scheme, so `triggerDeeplink` is trigger-only. The `deeplink.spec.ts` + `test:deeplink` script are kept for manual runs. |
+| Not on the `minimum` catalog                 | The service requires webdriverio 9 + Node 22, which the wdio-8 `minimum` catalog can't satisfy — the Flutter CI jobs are gated off it.               |
 
 ## Upstream service
 
