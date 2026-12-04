@@ -86,6 +86,11 @@
         "description": "Enables the fetch_data_store_identifiers command without any pre-configured scope.",
         "commands": { "allow": ["fetch_data_store_identifiers"], "deny": [] }
       },
+      "allow-fetch-profile-identifiers": {
+        "identifier": "allow-fetch-profile-identifiers",
+        "description": "Enables the fetch_profile_identifiers command without any pre-configured scope.",
+        "commands": { "allow": ["fetch_profile_identifiers"], "deny": [] }
+      },
       "allow-identifier": {
         "identifier": "allow-identifier",
         "description": "Enables the identifier command without any pre-configured scope.",
@@ -110,6 +115,11 @@
         "identifier": "allow-remove-listener",
         "description": "Enables the remove_listener command without any pre-configured scope.",
         "commands": { "allow": ["remove_listener"], "deny": [] }
+      },
+      "allow-remove-profile": {
+        "identifier": "allow-remove-profile",
+        "description": "Enables the remove_profile command without any pre-configured scope.",
+        "commands": { "allow": ["remove_profile"], "deny": [] }
       },
       "allow-set-app-theme": {
         "identifier": "allow-set-app-theme",
@@ -166,6 +176,11 @@
         "description": "Denies the fetch_data_store_identifiers command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["fetch_data_store_identifiers"] }
       },
+      "deny-fetch-profile-identifiers": {
+        "identifier": "deny-fetch-profile-identifiers",
+        "description": "Denies the fetch_profile_identifiers command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["fetch_profile_identifiers"] }
+      },
       "deny-identifier": {
         "identifier": "deny-identifier",
         "description": "Denies the identifier command without any pre-configured scope.",
@@ -190,6 +205,11 @@
         "identifier": "deny-remove-listener",
         "description": "Denies the remove_listener command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["remove_listener"] }
+      },
+      "deny-remove-profile": {
+        "identifier": "deny-remove-profile",
+        "description": "Denies the remove_profile command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["remove_profile"] }
       },
       "deny-set-app-theme": {
         "identifier": "deny-set-app-theme",
@@ -592,6 +612,7 @@
       "description": "Default permissions for the plugin, which enables all commands.",
       "permissions": [
         "allow-resolve-directory",
+        "allow-resolve-external-bin",
         "allow-resolve",
         "allow-normalize",
         "allow-join",
@@ -642,6 +663,11 @@
         "description": "Enables the resolve_directory command without any pre-configured scope.",
         "commands": { "allow": ["resolve_directory"], "deny": [] }
       },
+      "allow-resolve-external-bin": {
+        "identifier": "allow-resolve-external-bin",
+        "description": "Enables the resolve_external_bin command without any pre-configured scope.",
+        "commands": { "allow": ["resolve_external_bin"], "deny": [] }
+      },
       "deny-basename": {
         "identifier": "deny-basename",
         "description": "Denies the basename command without any pre-configured scope.",
@@ -681,6 +707,11 @@
         "identifier": "deny-resolve-directory",
         "description": "Denies the resolve_directory command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["resolve_directory"] }
+      },
+      "deny-resolve-external-bin": {
+        "identifier": "deny-resolve-external-bin",
+        "description": "Denies the resolve_external_bin command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["resolve_external_bin"] }
       }
     },
     "permission_sets": {},
@@ -721,9 +752,13 @@
         "allow-set-title",
         "allow-set-visible",
         "allow-set-temp-dir-path",
+        "allow-set-icon-templated",
+        "allow-set-native-icon",
+        "allow-set-show-menu-on-left-click",
+        "allow-set-show-menu-on-right-click",
+        "allow-show-menu",
         "allow-set-icon-as-template",
-        "allow-set-icon-with-as-template",
-        "allow-set-show-menu-on-left-click"
+        "allow-set-icon-with-as-template"
       ]
     },
     "permissions": {
@@ -752,6 +787,11 @@
         "description": "Enables the set_icon_as_template command without any pre-configured scope.",
         "commands": { "allow": ["set_icon_as_template"], "deny": [] }
       },
+      "allow-set-icon-templated": {
+        "identifier": "allow-set-icon-templated",
+        "description": "Enables the set_icon_templated command without any pre-configured scope.",
+        "commands": { "allow": ["set_icon_templated"], "deny": [] }
+      },
       "allow-set-icon-with-as-template": {
         "identifier": "allow-set-icon-with-as-template",
         "description": "Enables the set_icon_with_as_template command without any pre-configured scope.",
@@ -762,10 +802,20 @@
         "description": "Enables the set_menu command without any pre-configured scope.",
         "commands": { "allow": ["set_menu"], "deny": [] }
       },
+      "allow-set-native-icon": {
+        "identifier": "allow-set-native-icon",
+        "description": "Enables the set_native_icon command without any pre-configured scope.",
+        "commands": { "allow": ["set_native_icon"], "deny": [] }
+      },
       "allow-set-show-menu-on-left-click": {
         "identifier": "allow-set-show-menu-on-left-click",
         "description": "Enables the set_show_menu_on_left_click command without any pre-configured scope.",
         "commands": { "allow": ["set_show_menu_on_left_click"], "deny": [] }
+      },
+      "allow-set-show-menu-on-right-click": {
+        "identifier": "allow-set-show-menu-on-right-click",
+        "description": "Enables the set_show_menu_on_right_click command without any pre-configured scope.",
+        "commands": { "allow": ["set_show_menu_on_right_click"], "deny": [] }
       },
       "allow-set-temp-dir-path": {
         "identifier": "allow-set-temp-dir-path",
@@ -786,6 +836,11 @@
         "identifier": "allow-set-visible",
         "description": "Enables the set_visible command without any pre-configured scope.",
         "commands": { "allow": ["set_visible"], "deny": [] }
+      },
+      "allow-show-menu": {
+        "identifier": "allow-show-menu",
+        "description": "Enables the show_menu command without any pre-configured scope.",
+        "commands": { "allow": ["show_menu"], "deny": [] }
       },
       "deny-get-by-id": {
         "identifier": "deny-get-by-id",
@@ -812,6 +867,11 @@
         "description": "Denies the set_icon_as_template command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["set_icon_as_template"] }
       },
+      "deny-set-icon-templated": {
+        "identifier": "deny-set-icon-templated",
+        "description": "Denies the set_icon_templated command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["set_icon_templated"] }
+      },
       "deny-set-icon-with-as-template": {
         "identifier": "deny-set-icon-with-as-template",
         "description": "Denies the set_icon_with_as_template command without any pre-configured scope.",
@@ -822,10 +882,20 @@
         "description": "Denies the set_menu command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["set_menu"] }
       },
+      "deny-set-native-icon": {
+        "identifier": "deny-set-native-icon",
+        "description": "Denies the set_native_icon command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["set_native_icon"] }
+      },
       "deny-set-show-menu-on-left-click": {
         "identifier": "deny-set-show-menu-on-left-click",
         "description": "Denies the set_show_menu_on_left_click command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["set_show_menu_on_left_click"] }
+      },
+      "deny-set-show-menu-on-right-click": {
+        "identifier": "deny-set-show-menu-on-right-click",
+        "description": "Denies the set_show_menu_on_right_click command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["set_show_menu_on_right_click"] }
       },
       "deny-set-temp-dir-path": {
         "identifier": "deny-set-temp-dir-path",
@@ -846,6 +916,11 @@
         "identifier": "deny-set-visible",
         "description": "Denies the set_visible command without any pre-configured scope.",
         "commands": { "allow": [], "deny": ["set_visible"] }
+      },
+      "deny-show-menu": {
+        "identifier": "deny-show-menu",
+        "description": "Denies the show_menu command without any pre-configured scope.",
+        "commands": { "allow": [], "deny": ["show_menu"] }
       }
     },
     "permission_sets": {},
