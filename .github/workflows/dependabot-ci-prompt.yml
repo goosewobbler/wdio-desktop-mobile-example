@@ -1,0 +1,31 @@
+name: Dependabot CI Prompt
+
+# Keep CI / Required pending with an actionable hint while Dependabot CI is dormant.
+# synchronize covers Dependabot rebases, which produce a new head SHA.
+#
+# pull_request_target supplies a token that can write commit status. This job never
+# checks out or executes PR code; it only calls the status API.
+on:
+  pull_request_target:
+    types: [ opened, reopened, synchronize ]
+
+permissions:
+  statuses: write
+
+jobs:
+  prompt:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post pending CI / Required with a run-CI hint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh api "repos/$REPO/statuses/$SHA" \
+            -f state=pending \
+            -f context='CI / Required' \
+            -f description='Add the ci:run label to run CI' \
+            -f target_url="$PR_URL"

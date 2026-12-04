@@ -134,6 +134,13 @@ and `pnpm-lock.yaml`. The normal PR workflow runs those exact versions on the fu
 v10 and v9 matrix; do not use `catalog:next` when the WebdriverIO alpha builds are
 outside the scope of the release being tested.
 
+### Dependabot PRs
+
+Dependabot PRs do not run CI automatically. Add the `ci:run` label when you want to
+run the full matrix on the PR branch. The label is removed after dispatch, so adding
+it again retries CI. The run link is posted as a PR comment and its result appears as
+the `CI / Required` status.
+
 ## Package Structure
 
 ```

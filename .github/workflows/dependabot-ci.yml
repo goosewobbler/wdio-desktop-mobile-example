@@ -1,0 +1,90 @@
+name: Dependabot CI
+
+# Dependabot PRs skip normal CI (see ci.yml). A maintainer adding ci:run dispatches
+# the full matrix on the PR branch. The label is removed afterwards so adding it
+# again retries CI. Because workflow_dispatch runs are not attached to PR checks,
+# this workflow posts immediate feedback and ci.yml publishes the final commit status.
+on:
+  pull_request:
+    types: [ labeled ]
+
+permissions:
+  actions: write
+  pull-requests: write
+  contents: read
+  statuses: write
+
+jobs:
+  dispatch:
+    if: github.event.label.name == 'ci:run' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch CI for the PR branch
+        id: dispatch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # Remember the latest dispatch so the locate step can identify the new run.
+          prev=$(gh run list --repo "$REPO" --workflow=ci.yml --branch="$BRANCH" \
+            --event=workflow_dispatch --limit=1 --json databaseId --jq '.[0].databaseId // empty')
+          gh workflow run ci.yml --repo "$REPO" --ref "$BRANCH"
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+          echo "runs_url=$GITHUB_SERVER_URL/$REPO/actions/workflows/ci.yml?query=branch%3A$BRANCH+event%3Aworkflow_dispatch" >> "$GITHUB_OUTPUT"
+
+      - name: Mark CI / Required pending on the PR
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RUNS_URL: ${{ steps.dispatch.outputs.runs_url }}
+        run: |
+          gh api "repos/$REPO/statuses/$SHA" \
+            -f state=pending \
+            -f context='CI / Required' \
+            -f description='CI dispatched via ci:run, running' \
+            -f target_url="$RUNS_URL"
+
+      - name: Locate the dispatched run
+        id: locate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          PREV: ${{ steps.dispatch.outputs.prev }}
+          FALLBACK_URL: ${{ steps.dispatch.outputs.runs_url }}
+        run: |
+          url="$FALLBACK_URL"
+          for _ in $(seq 1 20); do
+            sleep 3
+            # Tolerate transient API failures and retain the branch-filtered URL as a fallback.
+            result=$(gh run list --repo "$REPO" --workflow=ci.yml --branch="$BRANCH" \
+              --event=workflow_dispatch --limit=1 --json databaseId,url 2>/dev/null) || continue
+            id=$(echo "$result" | jq -r '.[0].databaseId // empty' 2>/dev/null) || continue
+            if [ -n "$id" ] && [ "$id" != "$PREV" ]; then
+              found=$(echo "$result" | jq -r '.[0].url // empty' 2>/dev/null)
+              [ -n "$found" ] && url="$found"
+              break
+            fi
+          done
+          echo "run_url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment the dispatched run link
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ steps.locate.outputs.run_url }}
+        run: |
+          gh pr comment "$PR" --repo "$REPO" --body "CI dispatched via \`ci:run\` → [view run]($RUN_URL); the result posts back as the \`CI / Required\` status. Re-add \`ci:run\` to retry."
+
+      - name: Remove the trigger label
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR" --repo "$REPO" --remove-label ci:run

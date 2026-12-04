@@ -20,6 +20,9 @@ concurrency:
 jobs:
   v10:
     name: v10
+    # Dependabot PRs stay dormant until a maintainer adds ci:run. The resulting
+    # workflow_dispatch run has no pull_request author, so it passes this gate.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/_ci.reusable.yml
     with:
       catalog: default
@@ -27,6 +30,7 @@ jobs:
     secrets: inherit
   v9:
     name: v9
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/_ci.reusable.yml
     with:
       catalog: default
@@ -37,7 +41,7 @@ jobs:
   # macOS runners are already arm64, so the arm64 set only adds Linux and Windows.
   v10-arm:
     name: v10 arm64
-    if: github.head_ref == 'chore/sync-desktop-mobile-e2e' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && (github.head_ref == 'chore/sync-desktop-mobile-e2e' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
     uses: ./.github/workflows/_ci.reusable.yml
     with:
       catalog: default
@@ -46,10 +50,43 @@ jobs:
     secrets: inherit
   v9-arm:
     name: v9 arm64
-    if: github.head_ref == 'chore/sync-desktop-mobile-e2e' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && (github.head_ref == 'chore/sync-desktop-mobile-e2e' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
     uses: ./.github/workflows/_ci.reusable.yml
     with:
       catalog: default
       wdio-major: v9
       runner-set: arm64
     secrets: inherit
+
+  # Publish one stable status for both normal PRs and label-dispatched Dependabot
+  # runs. A workflow_dispatch is not attached to the PR, so this commit status is
+  # what reports its result back to the PR head. Dependabot's automatic PR run
+  # stays skipped; dependabot-ci-prompt.yml owns its pending status instead.
+  ci-status:
+    name: CI Summary
+    if: always() && github.event.pull_request.user.login != 'dependabot[bot]' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
+    needs: [ v10, v9, v10-arm, v9-arm ]
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Publish CI / Required
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          V10_RESULT: ${{ needs.v10.result }}
+          V9_RESULT: ${{ needs.v9.result }}
+        run: |
+          state=success
+          description='CI passed'
+          if [ "$V10_RESULT" != success ] || [ "$V9_RESULT" != success ]; then
+            state=failure
+            description='CI failed or was cancelled'
+          fi
+          gh api "repos/$REPO/statuses/$SHA" \
+            -f state="$state" \
+            -f context='CI / Required' \
+            -f description="$description" \
+            -f target_url="$TARGET_URL"
