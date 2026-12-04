@@ -1,13 +1,13 @@
 name: CI (reusable)
 
-# Shared test matrix. Callers pass a catalog (default or next) and a WebdriverIO
-# major. The v9 leg then runs `switch-catalog.ts minimum --wdio-only`, so both
-# majors share the caller's service builds.
+# Shared test matrix. Callers pass a catalog and a WebdriverIO major. The v9 leg
+# then runs `switch-catalog.ts minimum --wdio-only`, so both majors share the
+# caller's desktop/mobile service builds.
 on:
   workflow_call:
     inputs:
       catalog:
-        description: 'pnpm catalog for the service builds (default | next)'
+        description: 'pnpm catalog overlay (default | service-default | service-next | wdio-next | next)'
         type: string
         default: default
       wdio-major:

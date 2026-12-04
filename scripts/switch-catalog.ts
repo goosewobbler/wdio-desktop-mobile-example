@@ -2,7 +2,7 @@
 
 /**
  * Switch catalog dependencies for every workspace package.
- * Usage: node scripts/switch-catalog.ts [default|next|minimum] [--wdio-only]
+ * Usage: node scripts/switch-catalog.ts [default|service-default|service-next|wdio-next|next|minimum] [--wdio-only]
  *
  * --wdio-only switches webdriverio and @wdio/* that the target catalog defines,
  * and leaves every other dependency (including services the target catalog omits)
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const workspaceFile = path.join(rootDir, 'pnpm-workspace.yaml');
 
-const VALID_CATALOGS = ['default', 'next', 'minimum'] as const;
+const VALID_CATALOGS = ['default', 'service-default', 'service-next', 'wdio-next', 'next', 'minimum'] as const;
 type CatalogName = (typeof VALID_CATALOGS)[number];
 
 type Catalogs = Record<string, Record<string, string>>;
