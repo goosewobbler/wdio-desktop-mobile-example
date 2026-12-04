@@ -112,9 +112,11 @@
     "dotenv-cli": "^11.0.0",
     "eslint": "^9.39.4",
     "eslint-plugin-wdio": "^9.27.0",
+    "expect-webdriverio": "catalog:default",
+    "globals": "^16.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
-    "tsx": "^4.21.0",
+    "tsx": "^4.22.4",
     "turbo": "^2.9.6"
   },
   "engines": {
@@ -127,6 +129,9 @@
   },
   "packageManager": "pnpm@10.3.0+sha512.ee592eda8815a8a293c206bb0917c4bb0ff274c50def7cbc17be05ec641fc2d1b02490ce660061356bd0d126a4d7eb2ec8830e6959fb8a447571c631d5a2442d",
   "pnpm": {
+    "overrides": {
+      "@wdio/session>@wdio/electron-service": "next"
+    },
     "onlyBuiltDependencies": [
       "appium",
       "@ffmpeg-installer/darwin-arm64",
