@@ -19,12 +19,12 @@
     "typecheck": "tsc -p tsconfig.e2e.json --pretty false"
   },
   "dependencies": {
-    "electrobun": "2.0.6"
+    "electrobun": "2.0.8"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^25.6.0",
+    "@types/node": "^26.6.11",
     "@wdio/cli": "catalog:default",
     "@wdio/electrobun-service": "catalog:default",
     "@wdio/globals": "catalog:default",

@@ -5,7 +5,7 @@ catalogs:
   # WDIO 10 with compatible desktop/mobile service prereleases. 
   # Switch the services back to `latest` once the v10 supporting releases are available.
   default:
-    electron: 37.10.3
+    electron: 45.6.1
     webdriverio: ^10.2.0
     "@wdio/cli": ^10.2.0
     "@wdio/globals": ^10.2.0
@@ -26,15 +26,15 @@ catalogs:
     "@wdio/native-types": next
     "@wdio/native-utils": next
     "@wdio/appium-service": ^10.2.0
-    appium: ^3.5.0
+    appium: ^3.5.2
     expect-webdriverio: latest
     wdio-video-reporter: 6.2.0
-    "@tauri-apps/api": 2.12.4
-    "@tauri-apps/cli": 2.12.4
+    "@tauri-apps/api": 2.13.0
+    "@tauri-apps/cli": 2.13.0
     "@tauri-apps/plugin-deep-link": 2.6.3
-    "@tauri-apps/plugin-log": 2.10.1
+    "@tauri-apps/plugin-log": 2.10.2
     "@crabnebula/tauri-driver": ^2.0.9
-    "@crabnebula/test-runner-backend": ^0.2.8
+    "@crabnebula/test-runner-backend": ^0.3.1
   # Services and WebdriverIO on `next`
   next:
     webdriverio: next

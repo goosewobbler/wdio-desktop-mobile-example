@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^25.6.0",
+    "@types/node": "^26.6.11",
     "@wdio/cli": "catalog:default",
     "@wdio/dioxus-service": "catalog:default",
     "@wdio/display-server": "catalog:default",
@@ -35,7 +35,7 @@
     "@wdio/spec-reporter": "catalog:default",
     "@wdio/types": "catalog:default",
     "@wdio/visual-service": "catalog:default",
-    "tsx": "^4.22.3",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "wdio-video-reporter": "catalog:default",
     "webdriverio": "catalog:default"

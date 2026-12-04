@@ -107,17 +107,17 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
-    "@typescript-eslint/parser": "^8.59.1",
-    "dotenv-cli": "^11.0.0",
-    "eslint": "^9.39.4",
-    "eslint-plugin-wdio": "^9.27.0",
+    "@biomejs/biome": "^2.6.10",
+    "@typescript-eslint/parser": "^8.74.0",
+    "dotenv-cli": "^11.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-wdio": "^10.2.0",
     "expect-webdriverio": "catalog:default",
-    "globals": "^16.5.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
-    "tsx": "^4.22.4",
-    "turbo": "^2.9.6"
+    "lint-staged": "^17.6.3",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13"
   },
   "engines": {
     "node": ">=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1"
