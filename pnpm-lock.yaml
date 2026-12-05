@@ -207,21 +207,9 @@ catalogs:
     '@wdio/cli':
       specifier: ^10.2.0
       version: 10.2.0
-    '@wdio/dioxus-service':
-      specifier: next
-      version: 2.0.0-next.1
     '@wdio/display-server':
       specifier: ^10.2.0
       version: 10.2.0
-    '@wdio/electrobun-service':
-      specifier: next
-      version: 0.4.0-next.1
-    '@wdio/electron-service':
-      specifier: next
-      version: 11.0.0-next.1
-    '@wdio/flutter-service':
-      specifier: next
-      version: 1.0.0-next.6
     '@wdio/globals':
       specifier: ^10.2.0
       version: 10.2.0
@@ -231,24 +219,9 @@ catalogs:
     '@wdio/mocha-framework':
       specifier: ^10.2.0
       version: 10.2.0
-    '@wdio/native-types':
-      specifier: next
-      version: 3.0.0-next.1
-    '@wdio/native-utils':
-      specifier: next
-      version: 3.0.0-next.1
-    '@wdio/react-native-service':
-      specifier: next
-      version: 1.0.0-next.5
     '@wdio/spec-reporter':
       specifier: ^10.2.0
       version: 10.2.0
-    '@wdio/tauri-plugin':
-      specifier: next
-      version: 2.0.0-next.1
-    '@wdio/tauri-service':
-      specifier: next
-      version: 2.0.0-next.1
     '@wdio/types':
       specifier: ^10.2.0
       version: 10.2.0
@@ -270,6 +243,34 @@ catalogs:
     webdriverio:
       specifier: ^10.2.0
       version: 10.2.0
+  service-next:
+    '@wdio/dioxus-service':
+      specifier: next
+      version: 2.0.0-next.1
+    '@wdio/electrobun-service':
+      specifier: next
+      version: 0.4.0-next.1
+    '@wdio/electron-service':
+      specifier: next
+      version: 11.0.0-next.1
+    '@wdio/flutter-service':
+      specifier: next
+      version: 1.0.0-next.6
+    '@wdio/native-types':
+      specifier: next
+      version: 3.0.0-next.1
+    '@wdio/native-utils':
+      specifier: next
+      version: 3.0.0-next.1
+    '@wdio/react-native-service':
+      specifier: next
+      version: 1.0.0-next.5
+    '@wdio/tauri-plugin':
+      specifier: next
+      version: 2.0.0-next.1
+    '@wdio/tauri-service':
+      specifier: next
+      version: 2.0.0-next.1
 
 overrides:
   '@wdio/session>@wdio/electron-service': next
@@ -324,7 +325,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(@types/node@26.6.11)(@wdio/visual-service@11.1.0(expect-webdriverio@8.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(appium@3.5.2)(expect-webdriverio@8.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/dioxus-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 2.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/display-server':
         specifier: catalog:default
@@ -339,7 +340,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -375,7 +376,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(@types/node@26.6.11)(@wdio/electron-service@11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0))(@wdio/visual-service@11.1.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(appium@3.5.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/dioxus-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 2.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/globals':
         specifier: catalog:default
@@ -387,7 +388,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -421,7 +422,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(@types/node@26.6.11)(@wdio/electron-service@11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0))(@wdio/visual-service@11.1.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(appium@3.5.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/electrobun-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 0.4.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/globals':
         specifier: catalog:default
@@ -433,7 +434,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -460,7 +461,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(@types/node@26.6.11)(@wdio/electron-service@11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0))(@wdio/visual-service@11.1.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(appium@3.5.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/electron-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/globals':
         specifier: catalog:default
@@ -472,7 +473,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -508,7 +509,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0
       '@wdio/electron-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/globals':
         specifier: catalog:default
@@ -520,10 +521,10 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/native-utils':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -577,7 +578,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0
       '@wdio/electron-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/globals':
         specifier: catalog:default
@@ -589,10 +590,10 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/native-utils':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -640,7 +641,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0
       '@wdio/electron-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/globals':
         specifier: catalog:default
@@ -652,10 +653,10 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/native-utils':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -700,7 +701,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(@types/node@26.6.11)(@wdio/electron-service@11.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(electron@45.6.1)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))(yauzl@3.4.0))(@wdio/visual-service@11.1.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(appium@3.5.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)))(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0)
       '@wdio/flutter-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 1.0.0-next.6(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/globals':
         specifier: catalog:default
@@ -712,7 +713,7 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -757,10 +758,10 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/react-native-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 1.0.0-next.5(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
@@ -796,7 +797,7 @@ importers:
         specifier: catalog:default
         version: 2.10.2
       '@wdio/tauri-plugin':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 2.0.0-next.1(@tauri-apps/api@2.13.0)(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
     devDependencies:
       '@crabnebula/tauri-driver':
@@ -833,16 +834,16 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/native-utils':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
         version: 10.2.0
       '@wdio/tauri-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 2.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/types':
         specifier: catalog:default
@@ -887,13 +888,13 @@ importers:
         specifier: catalog:default
         version: 10.2.0(yauzl@3.4.0)
       '@wdio/native-types':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 3.0.0-next.1(@wdio/types@10.2.0)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/spec-reporter':
         specifier: catalog:default
         version: 10.2.0
       '@wdio/tauri-service':
-        specifier: catalog:default
+        specifier: catalog:service-next
         version: 2.0.0-next.1(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(tsx@4.23.15)(webdriverio@10.2.0(puppeteer-core@25.19.0(yauzl@3.4.0))(yauzl@3.4.0))
       '@wdio/types':
         specifier: catalog:default
@@ -7664,7 +7665,7 @@ snapshots:
       compare-versions: 6.1.1
       debug: 4.4.3(supports-color@8.1.1)
       deepmerge-ts: 8.0.2
-      electron-to-chromium: 1.5.500
+      electron-to-chromium: 1.5.501
       fast-copy: 4.3.4
       find-versions: 6.0.0
       get-port: 7.2.0
