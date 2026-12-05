@@ -66,7 +66,7 @@ export function buildElectrobunCapability(): ElectrobunCapability {
   };
   return {
     browserName: 'electrobun',
-    ...(process.platform === 'darwin' ? { browserVersion: '156' } : { 'wdio:enforceWebDriverClassic': true }),
+    ...(process.platform === 'darwin' ? { browserVersion: '156' } : {}),
     'wdio:electrobunServiceOptions': options,
   };
 }
@@ -89,6 +89,8 @@ export function logsDir(name: string): string {
 
 export const baseConfig: Partial<Options.Testrunner> = {
   runner: 'local',
+  // macOS CEF is single-instance; cap other platforms at two to avoid oversubscribing CI.
+  maxInstances: process.platform === 'darwin' ? 1 : 2,
   logLevel: 'info',
   bail: 0,
   specFileRetries: 3,
