@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "electron-vite dev",
-    "build": "electron-vite build",
+    "build": "electron-vite build && node ./scripts/ensure-electron.mjs",
     "preview": "electron-vite preview",
     "start": "electron .",
     "clean": "pnpm clean:dist && pnpm dlx shx rm -rf ./node_modules ./logs",
