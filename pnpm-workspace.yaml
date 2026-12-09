@@ -56,7 +56,7 @@ catalogs:
     "@wdio/native-types": next
     "@wdio/native-utils": next
     "@wdio/appium-service": ^10.2.0
-    appium: ^3.5.2
+    appium: ^3.9.1
     expect-webdriverio: latest
     wdio-video-reporter: 6.2.0
     "@tauri-apps/api": 2.13.0
