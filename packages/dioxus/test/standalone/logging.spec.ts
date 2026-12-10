@@ -22,7 +22,8 @@ if (!existsSync(appBinaryPath)) {
   throw new Error(`Dioxus binary not found: ${appBinaryPath}. Run 'pnpm build' first.`);
 }
 
-const sessionOptions = createDioxusCapabilities(appBinaryPath, {
+const sessionOptions = createDioxusCapabilities({
+  appBinaryPath,
   appArgs: ['foo', 'bar=baz'],
   driverProvider: 'embedded',
   captureBackendLogs: true,
