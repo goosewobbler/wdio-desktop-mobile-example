@@ -25,7 +25,8 @@ const appBinaryPath = resolveTauriFixtureBinary(appDir);
 const driverProvider = process.env.DRIVER_PROVIDER as 'external' | 'crabnebula' | 'embedded';
 
 // Create session options with log capture enabled
-const sessionOptions = createTauriCapabilities(appBinaryPath, {
+const sessionOptions = createTauriCapabilities({
+  appBinaryPath,
   appArgs: ['foo', 'bar=baz'],
   driverProvider,
   autoInstallTauriDriver: true,
