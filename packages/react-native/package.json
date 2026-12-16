@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@wdio/appium-service": "catalog:default",
     "@wdio/cli": "catalog:default",
     "@wdio/globals": "catalog:default",
@@ -31,7 +31,7 @@
     "@wdio/spec-reporter": "catalog:default",
     "@wdio/types": "catalog:default",
     "appium": "catalog:default",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "wait-on": "^9.5.1",
     "webdriverio": "catalog:default"

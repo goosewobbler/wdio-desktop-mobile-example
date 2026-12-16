@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/spy": "^5.1.2",
     "@wdio/cli": "catalog:default",
     "@wdio/display-server": "catalog:default",
@@ -47,7 +47,7 @@
     "electron": "catalog:default",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "wdio-video-reporter": "catalog:default",
     "webdriverio": "catalog:default"
