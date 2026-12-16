@@ -35,7 +35,7 @@ catalogs:
   # WDIO 10 with compatible desktop/mobile service prereleases.
   # Switch the services back to `latest` once the v10 supporting releases are available.
   default:
-    electron: 45.6.1
+    electron: 45.7.0
     webdriverio: ^10.2.0
     "@wdio/cli": ^10.2.0
     "@wdio/globals": ^10.2.0
@@ -56,7 +56,7 @@ catalogs:
     "@wdio/native-types": next
     "@wdio/native-utils": next
     "@wdio/appium-service": ^10.2.0
-    appium: ^3.5.2
+    appium: ^3.9.1
     expect-webdriverio: latest
     wdio-video-reporter: 6.2.0
     "@tauri-apps/api": 2.13.0
