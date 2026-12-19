@@ -32,7 +32,7 @@ catalogs:
   # WDIO 10 with compatible desktop/mobile service prereleases.
   # Switch the services back to `latest` once the v10 supporting releases are available.
   latest:
-    electron: 45.6.1
+    electron: 45.7.0
     webdriverio: ^10.2.0
     "@wdio/cli": ^10.2.0
     "@wdio/globals": ^10.2.0
