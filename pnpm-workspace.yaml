@@ -25,16 +25,13 @@ overrides:
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - "@wdio/*"
-  - caniuse-lite@1.0.30001830
-  - electron-to-chromium@1.5.500 || 1.5.501
-  - flatted@3.6.0
   - undici-types@8.14.1
   - undici@6.29.2 || 7.30.5
 
 catalogs:
   # WDIO 10 with compatible desktop/mobile service prereleases.
   # Switch the services back to `latest` once the v10 supporting releases are available.
-  default:
+  latest:
     electron: 45.6.1
     webdriverio: ^10.2.0
     "@wdio/cli": ^10.2.0
@@ -46,15 +43,15 @@ catalogs:
     "@wdio/logger": ^10.2.0
     "@wdio/display-server": ^10.2.0
     "@wdio/visual-service": ^11.0.0
-    "@wdio/electron-service": next
-    "@wdio/tauri-service": next
-    "@wdio/tauri-plugin": next
-    "@wdio/dioxus-service": next
-    "@wdio/electrobun-service": next
-    "@wdio/react-native-service": next
-    "@wdio/flutter-service": next
-    "@wdio/native-types": next
-    "@wdio/native-utils": next
+    "@wdio/electron-service": latest
+    "@wdio/tauri-service": latest
+    "@wdio/tauri-plugin": latest
+    "@wdio/dioxus-service": latest
+    "@wdio/electrobun-service": latest
+    "@wdio/react-native-service": next # React Native service is only available on `next` as 1.0.0 prereleases
+    "@wdio/flutter-service": next # Flutter service is only available on `next` as 1.0.0 prereleases
+    "@wdio/native-types": latest
+    "@wdio/native-utils": latest
     "@wdio/appium-service": ^10.2.0
     appium: ^3.5.2
     expect-webdriverio: latest
@@ -95,9 +92,8 @@ catalogs:
     "@wdio/tauri-plugin": latest
     "@wdio/dioxus-service": latest
     "@wdio/electrobun-service": latest
-    # React Native and Flutter services are only available on `next` as 1.0.0 prereleases
-    "@wdio/react-native-service": next
-    "@wdio/flutter-service": next
+    "@wdio/react-native-service": next # React Native service is only available on `next` as 1.0.0 prereleases
+    "@wdio/flutter-service": next # Flutter service is only available on `next` as 1.0.0 prereleases
     "@wdio/native-types": latest
     "@wdio/native-utils": latest
   # Services on `next`

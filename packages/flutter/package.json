@@ -21,19 +21,19 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.11",
-    "@wdio/appium-service": "catalog:default",
-    "@wdio/cli": "catalog:default",
-    "@wdio/flutter-service": "catalog:default",
-    "@wdio/globals": "catalog:default",
-    "@wdio/local-runner": "catalog:default",
-    "@wdio/mocha-framework": "catalog:default",
-    "@wdio/native-types": "catalog:default",
-    "@wdio/spec-reporter": "catalog:default",
-    "@wdio/types": "catalog:default",
-    "appium": "catalog:default",
+    "@wdio/appium-service": "catalog:latest",
+    "@wdio/cli": "catalog:latest",
+    "@wdio/flutter-service": "catalog:latest",
+    "@wdio/globals": "catalog:latest",
+    "@wdio/local-runner": "catalog:latest",
+    "@wdio/mocha-framework": "catalog:latest",
+    "@wdio/native-types": "catalog:latest",
+    "@wdio/spec-reporter": "catalog:latest",
+    "@wdio/types": "catalog:latest",
+    "appium": "catalog:latest",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "webdriverio": "catalog:default"
+    "webdriverio": "catalog:latest"
   },
   "engines": {
     "node": ">=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1"

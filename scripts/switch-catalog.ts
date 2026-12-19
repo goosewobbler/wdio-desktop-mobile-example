@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const workspaceFile = path.join(rootDir, 'pnpm-workspace.yaml');
 
-const VALID_CATALOGS = ['default', 'service-default', 'service-next', 'wdio-next', 'next', 'minimum'] as const;
+const VALID_CATALOGS = ['latest', 'service-latest', 'service-next', 'wdio-next', 'next', 'minimum'] as const;
 type CatalogName = (typeof VALID_CATALOGS)[number];
 
 type Catalogs = Record<string, Record<string, string>>;
@@ -110,7 +110,7 @@ function switchDependencies(
   catalogs: Catalogs,
   wdioOnly: boolean,
 ): boolean {
-  const source = catalogs.default ?? {};
+  const source = catalogs.latest ?? {};
   const depsToSwitch = Object.keys(source)
     .filter((dep) => !wdioOnly || isWdioPackage(dep))
     .filter((dep) => catalogs[target]?.[dep])
