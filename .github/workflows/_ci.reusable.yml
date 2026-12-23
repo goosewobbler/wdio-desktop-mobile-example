@@ -926,7 +926,7 @@ jobs:
           java-version: "17"
       # Third-party action → pinned to a full commit SHA (matches the android-emulator-runner pin).
       - name: 🐦 Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: "3.35.6"
           channel: stable
@@ -1038,7 +1038,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           check-latest: true
       - name: 🐦 Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: "3.35.6"
           channel: stable
