@@ -108,15 +108,15 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@biomejs/biome": "^2.6.12",
+    "@typescript-eslint/parser": "^8.77.0",
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.16.0",
     "eslint-plugin-wdio": "^10.2.0",
     "expect-webdriverio": "catalog:latest",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.1",
     "tsx": "^4.23.15",
     "turbo": "^2.11.13"
   },
